@@ -1,0 +1,181 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="card product-card  product-card-editing   " id="card-4" data-card="4" >
+  <span class="pick-mark" aria-hidden="true"><i class="ti ti-check"></i></span>
+  
+  
+  
+  
+
+<form class="photos-inline inline-edit" hx-post="/cards/4/photos-save" hx-target="#card-4" hx-swap="outerHTML"
+      onchange="this.querySelector('.inline-cancel').setAttribute('hx-confirm', 'Скасувати зміни?')">
+  
+  <div class="edit-photos">
+    
+    <div class="edit-photo">
+      <input type="hidden" name="shown" value="demo/kelly-ostrich-vert.jpg">
+      <label class="edit-photo-keep" title="Натисніть, щоб прибрати або повернути фото">
+        <input type="checkbox" name="keep" value="demo/kelly-ostrich-vert.jpg" checked>
+        <img src="media/demo/kelly-ostrich-vert.jpg" alt="Фото 1" loading="lazy">
+        <span class="edit-photo-removed"><i class="ti ti-trash"></i>Прибрано</span>
+      </label>
+      <label class="edit-photo-main">
+        <input type="radio" name="main" value="demo/kelly-ostrich-vert.jpg" checked>
+        <span class="when-main"><i class="ti ti-star me-1"></i>Головне</span>
+        <span class="when-not-main">Головним</span>
+      </label>
+    </div>
+    
+    
+    <label class="edit-photo-add" title="Додати свої фото">
+      <input type="file" name="upload" multiple accept="image/jpeg,image/png,image/webp"
+             hx-post="/cards/4/photos" hx-encoding="multipart/form-data"
+             hx-include="closest form" hx-target="#card-4" hx-swap="outerHTML"
+             hx-trigger="change" hx-indicator="closest .edit-photo-add">
+      <i class="ti ti-camera-plus"></i>
+      <span>Фото</span>
+      <span class="edit-photo-loading"><span class="spinner-border spinner-border-sm"></span></span>
+    </label>
+    
+  </div>
+  <div class="form-hint mt-1">Натисніть на фото, щоб прибрати.</div>
+  <div class="inline-actions">
+    <button type="submit" class="btn btn-primary"><i class="ti ti-check me-1"></i>Зберегти</button>
+    <button type="button" class="btn btn-ghost-secondary inline-cancel" 
+            hx-get="/cards/4" hx-target="#card-4" hx-swap="outerHTML">Скасувати</button>
+  </div>
+</form>
+  
+
+  <div class="card-body">
+    
+    
+
+    
+    
+    
+    <div class="product-src" title="Dubai Bag Club · 21.12 11:52">
+      <i class="ti ti-building-store"></i><a href="queue-1db104ab.html" class="src-link"><b>Dubai Bag Club</b><i class="ti ti-chevron-right"></i></a><span class="src-when">· 21.12 11:52</span>
+    </div>
+
+    
+<div class="card-head" id="head-4" >
+  
+  
+  
+  <h3 class="product-title" title="Kelly 32 Vert Ostrich GHW">Kelly 32 Vert Ostrich GHW</h3>
+  
+  <div class="price-err title-err" id="te-4" hidden></div>
+  
+  <div class="product-cond " title="Excellent · Dustbag">Excellent · Dustbag</div>
+
+  <div class="price-in-body">
+
+<div class="price-hero">
+  <div class="price-hero-label">Ваша ціна</div>
+  
+  <div class="price-hero-value">
+    27 200 €
+    
+  </div>
+  
+  
+  <div class="price-hero-source">
+    у постачальника 27 800 $
+  </div>
+  
+  
+  <div class="price-margin">Заробіток +1 178 € · 5 %</div>
+  
+</div>
+
+</div>
+  
+  
+  
+  
+
+  
+</div>
+
+    
+
+
+
+
+    
+
+    <details class="card-details" >
+      <summary>Детальніше</summary>
+      
+      <div class="small text-secondary mt-2 mb-1">Пост у каналі:</div>
+      <pre class="caption-preview">Kelly 32 Vert Ostrich GHW
+Excellent · Dustbag
+
+27200€
+
+#dubai</pre>
+      
+      <div class="small text-secondary mt-2">Розпізнано: Kelly 32 · vert · GHW · Ostrich (страус) · рік невідомий · стан відмінний<button type="button" class="hint-btn" data-title="Розпізнано" data-hint="Що панель зрозуміла з тексту постачальника: модель і розмір, колір, фурнітура, шкіра, рік за штампом, стан. Чого в тексті немає — «невідомо», панель нічого не вигадує.
+
+За цими даними вона шукає схожі сумки, рахує націнку по шкірі й перевіряє, чи не дорого для року. Якщо щось розпізнано неправильно — виправте текст товару вище, і все перерахується." aria-label="Що це: Розпізнано"><i class="ti ti-info-circle"></i></button></div>
+      <div class="small text-secondary mt-2 ">Як порахували: 27800$ × 0.9361 = 26022.38€ + 1200€ → 27200€<button type="button" class="hint-btn" data-title="Як порахували" data-hint="З чого склалася ваша ціна: ціна постачальника → переведення у вашу валюту за курсом дня → націнка за правилом цього постачальника → комісія, якщо є → округлення.
+
+Правило міняється у постачальника: Постачальники → Налаштувати → «Як рахувати вашу ціну»." aria-label="Що це: Як порахували"><i class="ti ti-info-circle"></i></button></div>
+      <div class="small text-secondary mt-2 mb-1">Оригінал від постачальника:</div>
+      <pre class="caption-preview caption-raw">Kelly 32 Vert Ostrich GHW
+Excellent · Dustbag
+USD 27 800</pre>
+      <div class="details-foot">
+        <span class="small text-secondary">Прийшло 21.12 11:52</span>
+        
+      </div>
+      
+    </details>
+  </div>
+
+  
+<div class="card-footer" id="foot-4" >
+  
+  
+  <div class="foot-row">
+    <button class="btn btn-success btn-publish" disabled
+            hx-post="/cards/4/publish" hx-target="#card-4" hx-swap="outerHTML"
+            hx-disabled-elt="this" hx-sync="closest .product-card:queue all">
+      <i class="ti ti-send me-2"></i>Опублікувати
+    </button>
+    <button class="btn btn-outline-danger btn-skip" disabled
+            hx-post="/cards/4/reject" hx-target="#card-4" hx-swap="outerHTML"
+            hx-disabled-elt="this" hx-sync="closest .product-card:queue all">
+      <i class="ti ti-x me-1"></i>Пропустити
+    </button>
+    <button type="button" class="btn-more" aria-label="Детальніше" aria-expanded="false"
+            onclick="const d = this.closest('.product-card').querySelector('.card-details'); d.open = !d.open; this.setAttribute('aria-expanded', d.open)"><i class="ti ti-chevron-down"></i></button>
+  </div>
+  
+</div>
+
+</div>

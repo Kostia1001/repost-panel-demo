@@ -1,0 +1,190 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="card product-card  product-card-editing   " id="card-9" data-card="9" >
+  <span class="pick-mark" aria-hidden="true"><i class="ti ti-check"></i></span>
+  
+  
+  
+  
+
+<form class="photos-inline inline-edit" hx-post="/cards/9/photos-save" hx-target="#card-9" hx-swap="outerHTML"
+      onchange="this.querySelector('.inline-cancel').setAttribute('hx-confirm', 'Скасувати зміни?')">
+  
+  <div class="edit-photos">
+    
+    <div class="edit-photo">
+      <input type="hidden" name="shown" value="demo/tote-brown.jpg">
+      <label class="edit-photo-keep" title="Натисніть, щоб прибрати або повернути фото">
+        <input type="checkbox" name="keep" value="demo/tote-brown.jpg" checked>
+        <img src="media/demo/tote-brown.jpg" alt="Фото 1" loading="lazy">
+        <span class="edit-photo-removed"><i class="ti ti-trash"></i>Прибрано</span>
+      </label>
+      <label class="edit-photo-main">
+        <input type="radio" name="main" value="demo/tote-brown.jpg" checked>
+        <span class="when-main"><i class="ti ti-star me-1"></i>Головне</span>
+        <span class="when-not-main">Головним</span>
+      </label>
+    </div>
+    
+    
+    <label class="edit-photo-add" title="Додати свої фото">
+      <input type="file" name="upload" multiple accept="image/jpeg,image/png,image/webp"
+             hx-post="/cards/9/photos" hx-encoding="multipart/form-data"
+             hx-include="closest form" hx-target="#card-9" hx-swap="outerHTML"
+             hx-trigger="change" hx-indicator="closest .edit-photo-add">
+      <i class="ti ti-camera-plus"></i>
+      <span>Фото</span>
+      <span class="edit-photo-loading"><span class="spinner-border spinner-border-sm"></span></span>
+    </label>
+    
+  </div>
+  <div class="form-hint mt-1">Натисніть на фото, щоб прибрати.</div>
+  <div class="inline-actions">
+    <button type="submit" class="btn btn-primary"><i class="ti ti-check me-1"></i>Зберегти</button>
+    <button type="button" class="btn btn-ghost-secondary inline-cancel" 
+            hx-get="/cards/9" hx-target="#card-9" hx-swap="outerHTML">Скасувати</button>
+  </div>
+</form>
+  
+
+  <div class="card-body">
+    
+    
+
+    
+    
+    
+    <div class="product-src" title="Milano Pre-Loved · 21.12 08:40">
+      <i class="ti ti-building-store"></i><a href="queue-2271a0c2.html" class="src-link"><b>Milano Pre-Loved</b><i class="ti ti-chevron-right"></i></a><span class="src-when">· 21.12 08:40</span>
+    </div>
+
+    
+<div class="card-head" id="head-9" >
+  
+  
+  
+  <h3 class="product-title" title="Vintage tote Gold leather">Vintage tote Gold leather</h3>
+  
+  <div class="price-err title-err" id="te-9" hidden></div>
+  
+  <div class="product-cond " title="used, good condition">used, good condition</div>
+
+  <div class="price-in-body">
+
+<div class="price-hero">
+  <div class="price-hero-label">Ваша ціна</div>
+  
+  <div class="price-hero-value">
+    3 150 €
+    
+  </div>
+  
+  
+  <div class="price-hero-source">
+    у постачальника 2 900 €
+  </div>
+  
+  
+  <div class="price-margin">Заробіток +250 € · 9 %</div>
+  
+</div>
+
+</div>
+  
+  <div class="dup-line check"><i class="ti ti-alert-circle"></i><span>Модель Hermès не впізнали<button type="button" class="hint-btn" data-title="Чому товар чекає на вас" data-hint="Панель не публікує сама, коли щось сумнівно, а показує причину тут і чекає вашого рішення:
+
+• «Не схоже на Hermès» — у пості інший бренд (Chanel, Bulgari…).
+• «Модель Hermès не впізнали» — назву не зрозуміли. Якщо це Hermès — напишіть розробнику, назву додамо.
+• «Дорого для … року» — ціна помітно вища за схожі сумки.
+• «Рік не вказаний», «вже в каналі» — лише при автопублікації.
+
+Ви завжди можете опублікувати або пропустити — панель лише попереджає." aria-label="Що це: Чому товар чекає на вас"><i class="ti ti-info-circle"></i></button>
+    
+    </span></div>
+  
+  
+
+  
+</div>
+
+    
+
+
+
+
+    
+
+    <details class="card-details" >
+      <summary>Детальніше</summary>
+      
+      <div class="small text-secondary mt-2 mb-1">Пост у каналі:</div>
+      <pre class="caption-preview">Vintage tote Gold leather
+used, good condition
+
+3150€
+
+#milano</pre>
+      
+      <div class="small text-secondary mt-2">Розпізнано: модель невідома · gold · шкіра не вказана · рік невідомий · стан добрий<button type="button" class="hint-btn" data-title="Розпізнано" data-hint="Що панель зрозуміла з тексту постачальника: модель і розмір, колір, фурнітура, шкіра, рік за штампом, стан. Чого в тексті немає — «невідомо», панель нічого не вигадує.
+
+За цими даними вона шукає схожі сумки, рахує націнку по шкірі й перевіряє, чи не дорого для року. Якщо щось розпізнано неправильно — виправте текст товару вище, і все перерахується." aria-label="Що це: Розпізнано"><i class="ti ti-info-circle"></i></button></div>
+      <div class="small text-secondary mt-2 ">Як порахували: 2900€ + 8% = 3150€<button type="button" class="hint-btn" data-title="Як порахували" data-hint="З чого склалася ваша ціна: ціна постачальника → переведення у вашу валюту за курсом дня → націнка за правилом цього постачальника → комісія, якщо є → округлення.
+
+Правило міняється у постачальника: Постачальники → Налаштувати → «Як рахувати вашу ціну»." aria-label="Що це: Як порахували"><i class="ti ti-info-circle"></i></button></div>
+      <div class="small text-secondary mt-2 mb-1">Оригінал від постачальника:</div>
+      <pre class="caption-preview caption-raw">Vintage tote Gold leather
+used, good condition
+2 900€</pre>
+      <div class="details-foot">
+        <span class="small text-secondary">Прийшло 21.12 08:40</span>
+        
+      </div>
+      
+    </details>
+  </div>
+
+  
+<div class="card-footer" id="foot-9" >
+  
+  
+  <div class="foot-row">
+    <button class="btn btn-outline-secondary btn-publish" disabled
+            hx-post="/cards/9/publish" hx-target="#card-9" hx-swap="outerHTML"
+            hx-disabled-elt="this" hx-sync="closest .product-card:queue all">
+      <i class="ti ti-send me-2"></i>Все одно опублікувати
+    </button>
+    <button class="btn btn-danger btn-skip" disabled
+            hx-post="/cards/9/reject" hx-target="#card-9" hx-swap="outerHTML"
+            hx-disabled-elt="this" hx-sync="closest .product-card:queue all">
+      <i class="ti ti-x me-1"></i>Пропустити
+    </button>
+    <button type="button" class="btn-more" aria-label="Детальніше" aria-expanded="false"
+            onclick="const d = this.closest('.product-card').querySelector('.card-details'); d.open = !d.open; this.setAttribute('aria-expanded', d.open)"><i class="ti ti-chevron-down"></i></button>
+  </div>
+  
+</div>
+
+</div>

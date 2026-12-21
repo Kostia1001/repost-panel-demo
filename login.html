@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <script src="demo-map.js"></script>
+  <script src="demo.js"></script>
+  <link rel="stylesheet" href="demo.css">
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <link rel="manifest" href="static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="static/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="static/icons/icon-192.png">
+  <meta name="theme-color" content="#43040A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Панель">
+  <title>Вхід у панель</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.5.1/dist/css/tabler.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.48.0/dist/tabler-icons.min.css">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  <link rel="stylesheet" href="static/panel.css?v=1797242317">
+</head>
+<body class="d-flex flex-column login-page">
+<div class="page page-center">
+  <div class="container container-tight py-4">
+    
+    <img src="static/brand/logo-360.png" class="login-logo" width="150" height="150" alt="Оксамит">
+    <div class="card card-md">
+      <div class="card-body">
+        <h2 class="h2 text-center mb-4 login-title">Вхід у панель</h2>
+        
+        <form method="post" action="/login" autocomplete="on">
+          <div class="mb-3">
+            <label class="form-label" for="email">Пошта</label>
+            <input id="email" type="email" name="email" class="form-control" required autofocus
+                   autocomplete="username">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="password">Пароль</label>
+            <input id="password" type="password" name="password" class="form-control" required
+                   autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Увійти</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

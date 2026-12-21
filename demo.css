@@ -1,0 +1,68 @@
+.demo-chip {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #f3e6e8;
+  color: #6b1220;
+  font: 600 12px/16px Onest, system-ui, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.demo-chip-float {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+}
+.demo-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translate(-50%, 8px);
+  z-index: 2147483001;
+  width: max-content;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #1f1416;
+  color: #fff;
+  font: 500 14px/19px Onest, system-ui, sans-serif;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.demo-toast-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (max-width: 1199px) {
+  .demo-chip-more {
+    display: none;
+  }
+}
+@media (max-width: 767.98px) {
+  /* логотип на телефоні — по центру шапки, мітка — зліва */
+  .navbar .demo-chip {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  /* демо показує й «Статистику» — п'ять розділів у нижньому меню */
+  .tabbar {
+    grid-template-columns: repeat(5, 1fr) !important;
+  }
+  .tabbar a {
+    font-size: 0.625rem !important;
+    letter-spacing: -0.01em;
+  }
+  .demo-toast {
+    bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-toast {
+    transition: none;
+  }
+}

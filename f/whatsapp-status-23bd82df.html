@@ -1,0 +1,76 @@
+
+
+<a href="whatsapp.html" id="wa-nav" hx-swap-oob="true"
+   class="btn tap-44 btn-ghost-danger"
+   title="WhatsApp: Не підключено">
+  <span class="status-dot status-red status-dot-animated me-2"></span>
+  <span class="d-none d-sm-inline">WhatsApp</span>
+</a>
+<div hx-get="/whatsapp/status" hx-trigger="every 5s" hx-target="#wa-status" hx-swap="innerHTML">
+  
+  <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+    <h3 class="m-0">Номер</h3>
+    
+  </div>
+  
+  <div class="wa-list">
+    
+    
+    
+    
+    <div class="wa-num" id="wa-num-1">
+      <div class="wa-head">
+        <span class="wa-ic bad"><i class="ti ti-plug-connected-x"></i></span>
+        <div class="flex-fill min-w-0">
+          <div class="wa-phone">+380 00 000 00 00</div>
+          <div class="wa-meta">
+            
+              <span class="bad">Не підключено</span>
+              
+              
+              
+              
+            
+          </div>
+        </div>
+        
+        
+        <div class="dropdown flex-none">
+          <button type="button" class="btn btn-icon btn-ghost-secondary" data-bs-toggle="dropdown"
+                  aria-expanded="false" aria-label="Ще дії з номером"><i class="ti ti-dots"></i></button>
+          <div class="dropdown-menu dropdown-menu-end">
+            
+            
+            <button type="button" class="dropdown-item" hx-post="/whatsapp/numbers/1/restart"
+                    hx-target="#wa-status" hx-swap="innerHTML" hx-confirm="Перезапустити підключення цього номера?">
+              <i class="ti ti-refresh me-2"></i>Перезапустити
+            </button>
+            
+            <button type="button" class="dropdown-item" hx-post="/whatsapp/numbers/1/relink"
+                    hx-target="#wa-status" hx-swap="innerHTML"
+                    hx-confirm="Вийти з WhatsApp на +380 00 000 00 00? Поки не відскануєте новий QR-код, нові товари не приходитимуть. Сканувати — з цим самим номером: інший номер не адміністратор у його каналах (інший — через «Додати номер»).">
+              <i class="ti ti-qrcode me-2"></i>Вийти й підключити заново
+            </button>
+            
+          </div>
+        </div>
+        
+      </div>
+
+      
+      <div class="wa-body ">
+        
+          <div>
+            <button class="btn btn-primary" hx-post="/whatsapp/numbers/1/restart" hx-target="#wa-status"
+                    hx-swap="innerHTML" hx-disabled-elt="this"><i class="ti ti-refresh me-1"></i>Спробувати ще раз</button>
+            <div class="text-secondary small mt-2">Не допомагає — напишіть розробнику.</div>
+            <details class="mt-2"><summary class="small text-secondary">Деталі для розробника</summary>
+              <div class="text-secondary small font-monospace mt-1">All connection attempts failed</div></details>
+          </div>
+        
+      </div>
+      
+    </div>
+    
+  </div>
+</div>

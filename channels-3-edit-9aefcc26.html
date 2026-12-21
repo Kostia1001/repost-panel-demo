@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <script src="demo-map.js"></script>
+  <script src="demo.js"></script>
+  <link rel="stylesheet" href="demo.css">
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <link rel="manifest" href="static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="static/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="static/icons/icon-192.png">
+  <meta name="theme-color" content="#43040A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Панель">
+  <title>Постачальник</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.5.1/dist/css/tabler.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.48.0/dist/tabler-icons.min.css">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
+  <link rel="stylesheet" href="static/panel.css?v=1797242317">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.5.1/dist/js/tabler.min.js" defer></script>
+  <script type="module" src="static/photo-zoom.js?v=1797242317"></script>
+  <script src="static/post-look.js?v=1797242317" defer></script>
+</head>
+<body>
+<div class="page">
+  <header class="navbar navbar-expand-md d-print-none">
+    <div class="container-xl">
+      <a href="index.html" class="navbar-brand navbar-brand-autodark pe-0 pe-md-3">
+        
+        <img src="static/brand/mark-96.png" class="brand-logo" width="32" height="32" alt="Оксамит">
+      </a>
+      <div class="navbar-nav flex-row order-md-last align-items-center gap-2">
+        
+<a href="whatsapp.html" id="wa-nav" 
+   class="btn tap-44 btn-ghost-success"
+   title="WhatsApp: Працює">
+  <span class="status-dot status-green me-2"></span>
+  <span class="d-none d-sm-inline">WhatsApp</span>
+</a>
+        <form method="post" action="/logout" class="m-0">
+          <button class="btn btn-ghost-secondary tap-44" title="Вийти" aria-label="Вийти"><i class="ti ti-logout"></i></button>
+        </form>
+      </div>
+      <div class="collapse navbar-collapse" id="nav">
+        
+        
+        <ul class="navbar-nav">
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="index.html">
+              <span class="nav-link-icon"><i class="ti ti-inbox"></i></span>
+              <span class="nav-link-title">Нові товари</span>
+            </a>
+          </li>
+          
+          <li class="nav-item active">
+            <a class="nav-link" href="channels.html">
+              <span class="nav-link-icon"><i class="ti ti-building-store"></i></span>
+              <span class="nav-link-title">Постачальники</span>
+            </a>
+          </li>
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="history.html">
+              <span class="nav-link-icon"><i class="ti ti-history"></i></span>
+              <span class="nav-link-title">Історія</span>
+            </a>
+          </li>
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="stats.html">
+              <span class="nav-link-icon"><i class="ti ti-chart-bar"></i></span>
+              <span class="nav-link-title">Статистика</span>
+            </a>
+          </li>
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="settings.html">
+              <span class="nav-link-icon"><i class="ti ti-settings"></i></span>
+              <span class="nav-link-title">Налаштування</span>
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+  </header>
+  
+  <nav class="tabbar d-print-none" aria-label="Розділи">
+    
+    <a href="index.html" class=""
+       ><i class="ti ti-inbox"></i>Нові товари</a>
+    
+    <a href="channels.html" class="on"
+       aria-current="page"><i class="ti ti-building-store"></i>Постачальники</a>
+    
+    <a href="history.html" class=""
+       ><i class="ti ti-history"></i>Історія</a>
+    
+    <a href="stats.html" class=""
+       ><i class="ti ti-chart-bar"></i>Статистика</a>
+    
+    <a href="settings.html" class=""
+       ><i class="ti ti-settings"></i>Налаштування</a>
+    
+  </nav>
+
+  <div class="page-wrapper">
+    
+    
+    
+    
+    
+    
+
+    <div class="page-header d-print-none">
+      <div class="container-xl">
+        <div class="row g-2 align-items-center">
+          <div class="col">
+            <h2 class="page-title">Milano Pre-Loved</h2>
+            
+          </div>
+          <div class="col-auto ms-auto"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="container-xl">
+        
+
+
+<form method="post" action="/channels/save" id="channel-form" class="channel-form">
+  <input type="hidden" name="id" value="3">
+  <input type="hidden" name="source_type" value="whatsapp">
+  <input type="hidden" name="back" value="/queue#card-7">
+  
+  <input type="hidden" name="active" value="1">
+
+  
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="step-title"><span class="step-num">1</span>Як назвати постачальника</div>
+      <input id="name" name="name" class="form-control form-control-lg" value="Milano Pre-Loved" required
+             placeholder="Наприклад: Paris Vintage Bags" aria-label="Назва постачальника">
+      <div class="form-hint">Бачите тільки ви.</div>
+
+      <label class="form-label mt-3" for="tag">Тег під постом</label>
+      <input id="tag" name="tag" class="form-control form-control-lg" value="#milano" placeholder="#hermes">
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="step-title" id="pricing"><span class="step-num">2</span>Як рахувати вашу ціну<button type="button" class="hint-btn" data-title="Як рахувати вашу ціну" data-hint="«Одна націнка на все» — до кожного товару додається та сама сума або відсоток.
+
+«Залежно від шкіри і ціни» — для звичайної шкіри, страуса і дорогої шкіри свої націнки, а всередині — пороги за ціною («до 25 000 → +1 500, дорожче → на перевірку»). Шкіру панель бере з тексту поста за списком Налаштування → Шкіри. Якщо постачальник шкіру не пише — діє націнка «Шкіра не вказана»; її не задано — товар чекає на вас." aria-label="Що це: Як рахувати вашу ціну"><i class="ti ti-info-circle"></i></button></div>
+      
+      <div class="formula-options mb-3">
+        <label class="formula-option"><input type="radio" name="pricing_mode" value="one" checked>
+          <span class="formula-option-body"><span class="formula-option-title">Одна націнка на все</span>
+          <span class="formula-option-help">Додати суму або відсоток до кожного товару</span></span></label>
+        <label class="formula-option"><input type="radio" name="pricing_mode" value="tiers" >
+          <span class="formula-option-body"><span class="formula-option-title">Залежно від шкіри і ціни</span>
+          <span class="formula-option-help">Звичайна шкіра, страус і дорога — кожна зі своїми порогами</span></span></label>
+      </div>
+
+      <div class="mode-tiers">
+        <div class="small text-secondary mb-1">Пороги для кожного типу шкіри<button type="button" class="hint-btn" data-title="Пороги" data-hint="Для кожного типу шкіри: «до N → +M» означає «ціна постачальника до N включно — додати M». Порогів може бути кілька. «Дорожче → +K» — усе, що вище за останній поріг.
+
+Порожнє поле «дорожче» — панель не вгадує: такий товар чекає на вас з підписом «Немає націнки».
+
+«Шкіра не вказана» — для постів, де шкіри немає. Крокодил без слова «croco» у пості отримає цю саму націнку. Поки «дорожче» тут порожнє, дорогі сумки без шкіри чекають на вас, як і раніше." aria-label="Що це: Пороги"><i class="ti ti-info-circle"></i></button></div>
+        
+        <div class="tier-cur-row">
+          <span>Пороги в<button type="button" class="hint-btn" data-title="У якій валюті пороги" data-hint="У якій валюті ви вписали «до 25 000».
+
+€ — постачальник пише $28 000: панель спочатку переводить у ≈25 000 € і тоді дивиться поріг.
+
+$ — порівнює 28 000 як є, у доларах. Потрібно, коли поріг у доларах: «від 60 000 USD → +3 600 €».
+
+Постачальник пише в тій самій валюті, що й ваша, — вибирати нічого, різниці немає." aria-label="Що це: У якій валюті пороги"><i class="ti ti-info-circle"></i></button></span>
+          <span class="tier-cur-one"><b class="cur-sym">€</b></span>
+          <span class="tier-cur-pick">
+            <label class="form-check form-check-inline m-0"><input class="form-check-input" type="radio" name="tier_raw" value="0" checked>
+              <span class="form-check-label"><b class="cur-sym">€</b></span></label>
+            <label class="form-check form-check-inline m-0"><input class="form-check-input" type="radio" name="tier_raw" value="1" >
+              <span class="form-check-label"><b class="base-sym">€</b></span></label>
+          </span>
+        </div>
+        <input type="hidden" name="tiers" value='{"exotic": {"rows": [[35000.0, 2000.0], [60000.0, 3500.0]], "top": 4000.0}, "ostrich": {"rows": [[35000.0, 2000.0]], "top": null}, "regular": {"rows": [[25000.0, 1500.0]], "top": null}, "unknown": {"rows": [], "top": null}}'>
+        <div class="tiers" id="tiers" data-names='{"exotic": "\u0434\u043e\u0440\u043e\u0433\u0430 \u0448\u043a\u0456\u0440\u0430", "ostrich": "\u0441\u0442\u0440\u0430\u0443\u0441", "regular": "\u0437\u0432\u0438\u0447\u0430\u0439\u043d\u0430 \u0448\u043a\u0456\u0440\u0430"}'
+             data-leathers='{"exotic": ["Porosus", "Niloticus", "Croco", "Crocodile", "Croc", "Alligator", "Mississippiensis", "Lizard", "Ombre", "Varanus", "Salvator", "Himalaya"], "ostrich": ["Ostrich", "Autruche"], "regular": ["Togo", "Epsom", "Swift", "Box", "Ch\u00e8vre", "Chevre Mysore", "Barenia", "Clemence", "Madame", "Evercolor", "Evergrain", "Taurillon", "Fjord", "Novillo", "Vache Hunter", "Butler", "Tadelakt", "Sombrero", "Ardennes", "Doblis", "Volupto", "Monsieur", "Jonathan", "Victoria"]}' data-copy='[]'
+             data-sym-own="€" data-sym-raw="€"></div>
+        <div class="rule-extra">
+          <label class="d-inline-flex align-items-center gap-1">Комісія до кожної націнки:<button type="button" class="hint-btn" data-title="Комісія" data-hint="Додається до кожної націнки зверху. Наприклад, націнка +1 500 і комісія +100 — разом +1 600." aria-label="Що це: Комісія"><i class="ti ti-info-circle"></i></button> +
+            <input class="form-control tier-fee" name="tier_fee" inputmode="decimal" value="0">
+            <span class="cur-sym">€</span></label>
+          
+        </div>
+        
+        <div class="form-hint mt-2">Порожньо — товар піде вам на перевірку. Які шкіри до якого типу — <a href="settings.html#s-leathers">Налаштування → Шкіри</a>.</div>
+      </div>
+
+      <div class="formula-options mode-one">
+        
+        <label class="formula-option">
+          <input type="radio" name="formula_type" value="fixed_add" class="formula-input"
+                 >
+          <span class="formula-option-body">
+            <span class="formula-option-title">Додати суму</span>
+            <span class="formula-option-help">У постачальника 18 700 € → у вас 20 300 €</span>
+          </span>
+        </label>
+        
+        <label class="formula-option">
+          <input type="radio" name="formula_type" value="percent" class="formula-input"
+                 checked>
+          <span class="formula-option-body">
+            <span class="formula-option-title">Додати відсоток</span>
+            <span class="formula-option-help">У постачальника 18 700 € → у вас 21 505 € (+15 %)</span>
+          </span>
+        </label>
+        
+        <label class="formula-option">
+          <input type="radio" name="formula_type" value="discount_change" class="formula-input"
+                 >
+          <span class="formula-option-body">
+            <span class="formula-option-title">Поставити свою знижку</span>
+            <span class="formula-option-help">У постачальника −40 % → у вас −30 %</span>
+          </span>
+        </label>
+        
+      </div>
+
+      <div class="row g-3 mt-1">
+        <div class="col-sm-6 mode-one">
+          
+          <label class="form-label" for="formula_value"
+                 data-label-fixed_add="Скільки додати, {sym}"
+                 data-label-percent="Скільки відсотків додати, %"
+                 data-label-discount_change="Ваша знижка, %">Значення</label>
+          <input id="formula_value" name="formula_value" class="form-control form-control-lg formula-input"
+                 inputmode="decimal" value="8">
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label" for="target_currency">Ваша валюта</label>
+          <select id="target_currency" name="target_currency" class="form-select form-select-lg formula-input">
+            <option value="" selected>Як у постачальника</option>
+            <option value="EUR" >EUR</option><option value="USD" >USD</option><option value="SGD" >SGD</option><option value="GBP" >GBP</option><option value="CHF" >CHF</option><option value="AED" >AED</option><option value="HKD" >HKD</option><option value="UAH" >UAH</option>
+          </select>
+        </div>
+      </div>
+
+      
+      <div class="lr mode-one" id="pr" data-channel="3">
+        <div class="lr-head">Для дешевших товарів<button type="button" class="hint-btn" data-title="Для дешевших товарів" data-hint="Якщо ціна постачальника у вашій валюті не вища за поріг (включно), береться ця націнка — замість загальної і замість націнки за шкіру. Можна сумою (500) або відсотком від ціни (10%).
+
+Кілька порогів — береться найнижчий, що підходить: «до 3 000 → +15 %», «до 5 000 → +10 %».
+
+Поруч видно, скільки товарів цього постачальника потрапляє в поріг." aria-label="Що це: Для дешевших товарів"><i class="ti ti-info-circle"></i></button></div>
+        <input type="hidden" name="cheap_rules" value="[]">
+        <div id="pr-rows"></div>
+        <button type="button" class="tier-add" id="pr-add"><i class="ti ti-plus me-1"></i>Поріг</button>
+        <div class="lr-hint">Ціна до порогу включно — ця націнка замість будь-якої іншої.</div>
+      </div>
+
+      
+      <div class="lr mode-one" id="lr" data-channel="3">
+        <div class="lr-head">Для окремих шкір<button type="button" class="hint-btn" data-title="Для окремих шкір" data-hint="Якщо в пості є це слово, замість загальної націнки береться ця сума. Можна відсоток від ціни: «5%» або «5% + 500».
+
+Слово шукається з початку, великі й малі літери не важливі: «Croco» знайде і «Crocodile», «Alli» — «Alligator». Кілька слів — через кому.
+
+Поруч видно, у скількох постах цього постачальника є слово, — так одразу видно, чи написали його як він." aria-label="Що це: Для окремих шкір"><i class="ti ti-info-circle"></i></button></div>
+        <input type="hidden" name="leather_rules" value="[]">
+        <div id="lr-rows"></div>
+        <button type="button" class="tier-add" id="lr-add"><i class="ti ti-plus me-1"></i>Шкіра</button>
+        <div class="lr-hint">Замість загальної націнки. Дві такі шкіри в одному пості — товар чекає на вас.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="step-title"><span class="step-num">3</span>Перевірте на прикладі</div>
+      <div class="row g-3 align-items-center">
+        <div class="col-sm-3 mode-tiers">
+          <label class="form-label" for="sample_leather">Шкіра</label>
+          <select id="sample_leather" name="sample_leather" class="form-select form-select-lg formula-input">
+            
+            <option value="regular">Togo (звичайна шкіра)</option>
+            
+            <option value="ostrich">Ostrich (страус)</option>
+            
+            <option value="exotic">Porosus (дорога шкіра)</option>
+            
+            <option value="unknown">не вказана</option>
+          </select>
+        </div>
+        <div class="col-sm-3 mode-one" id="lr-sample" hidden>
+          <label class="form-label" for="sample_word">Шкіра</label>
+          <select id="sample_word" name="sample_word" class="form-select form-select-lg formula-input"></select>
+        </div>
+        <div class="col-sm-4">
+          
+          <label class="form-label" for="sample_price">Ціна у постачальника, <span class="base-sym">€</span></label>
+          <input id="sample_price" name="sample_price" class="form-control form-control-lg formula-input"
+                 inputmode="decimal" value="18700">
+        </div>
+        <div class="col-sm-5">
+          <div id="formula-preview" aria-live="polite"
+               hx-post="/channels/preview" hx-include="#channel-form" hx-swap="innerHTML"
+               hx-trigger="load, input from:#channel-form delay:300ms, change from:#channel-form"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="step-title"><span class="step-num">4</span>Які товари брати</div>
+      <label class="form-label" for="stop_words">Не брати пости зі словами <span class="label-note">через кому</span><button type="button" class="hint-btn" data-title="Не брати пости зі словами" data-hint="Якщо в пості є будь-яке з цих слів — товар одразу йде в «Пропущено», ціна не рахується. Слово шукається цілком: «sold» не спрацює на «soldier». Через кому." aria-label="Що це: Не брати пости зі словами"><i class="ti ti-info-circle"></i></button></label>
+      <input id="stop_words" name="stop_words" class="form-control mb-3" value="sold, продано"
+             placeholder="sold, продано, reserved" autocomplete="off">
+      <div class="form-label">Брати лише, якщо ваша ціна, <span class="cur-sym">€</span><button type="button" class="hint-btn" data-title="Брати лише, якщо ваша ціна від–до" data-hint="Коридор для вашої кінцевої ціни — після перерахунку й націнки. Усе, що поза ним, іде в «Пропущено».
+
+Приклад: «від 5 000 до 30 000» — гаманець, який у вас вийде 3 000 €, і крокодил за 90 000 € у канал не підуть.
+
+Порожньо — без обмежень." aria-label="Що це: Брати лише, якщо ваша ціна від–до"><i class="ti ti-info-circle"></i></button></div>
+      <div class="d-flex align-items-center gap-2 price-range">
+        <input name="min_price" class="form-control" inputmode="decimal" aria-label="Ціна від" placeholder="від"
+               value="">
+        <span class="text-secondary">—</span>
+        <input name="max_price" class="form-control" inputmode="decimal" aria-label="Ціна до" placeholder="до"
+               value="">
+      </div>
+      <div class="form-label mt-3">Не брати, якщо ціна постачальника, <span class="base-sym">€</span><button type="button" class="hint-btn" data-title="Не брати, якщо ціна постачальника від–до" data-hint="Заборонена смуга для ціни постачальника — як написано в пості, до перерахунку й націнки. Усе, що всередині (включно), іде в «Пропущено».
+
+Приклад: MATCHMAKERINA «не публікувати 16 000–17 000 €» — впишіть 16 000 і 17 000.
+
+Чим відрізняється від «Брати лише, якщо ваша ціна»: там ваша ціна і пропускається те, що ПОЗА межами; тут ціна постачальника і пропускається те, що ВСЕРЕДИНІ." aria-label="Що це: Не брати, якщо ціна постачальника від–до"><i class="ti ti-info-circle"></i></button></div>
+      <div class="d-flex align-items-center gap-2 price-range">
+        <input name="skip_from" class="form-control" inputmode="decimal" aria-label="Не брати від" placeholder="від"
+               value="">
+        <span class="text-secondary">—</span>
+        <input name="skip_to" class="form-control" inputmode="decimal" aria-label="Не брати до" placeholder="до"
+               value="">
+      </div>
+      <div class="form-hint mt-2">Такі товари одразу йдуть у «Пропущено» — їх видно в «Історії».</div>
+      <label class="form-label mt-3" for="noprice_leathers">Без ціни в пості, якщо шкіра <span class="label-note">через кому</span><button type="button" class="hint-btn" data-title="Без ціни в пості, якщо шкіра" data-hint="Якщо в тексті товару є це слово (наприклад, Himalaya), товар публікується, але рядка з ціною в пості не буде. Ваша ціна в панелі при цьому рахується як завжди." aria-label="Що це: Без ціни в пості, якщо шкіра"><i class="ti ti-info-circle"></i></button></label>
+      <input id="noprice_leathers" name="noprice_leathers" class="form-control" value=""
+             placeholder="Himalaya, Croco" autocomplete="off">
+      <div class="form-hint mt-2">Товар піде в канал, але без рядка з ціною.</div>
+    </div>
+  </div>
+
+  
+  <div class="card mb-3">
+    <div class="card-body">
+      <div class="step-title"><span class="step-num">5</span>Вигляд поста<button type="button" class="hint-btn" data-title="Вигляд поста" data-hint="Правте пост прямо на прикладі, як звичайний текст: Enter — новий рядок, Backspace на початку рядка — склеїти з верхнім, свій текст (🌟) — де треба, Ctrl+Z — скасувати.
+
+Підсвічене — з товару: назва, рядки опису, ціна, тег. Воно ціле: Backspace одразу за ним прибирає його, повернути — кнопкою під постом. ↵ — кінець рядка.
+
+«Як у каналі» — спільний вигляд для всіх постачальників (Налаштування → Публікація). «Свій» — лише для цього постачальника.
+
+«Прибрати зайве» — слова чи рядки постачальника, які не треба переносити в пост (контакти, його емодзі)." aria-label="Що це: Вигляд поста"><i class="ti ti-info-circle"></i></button></div>
+      <div class="d-flex gap-3 flex-wrap">
+        <label class="form-check m-0"><input class="form-check-input" type="radio" name="tpl_mode" value="channel" checked>
+          <span class="form-check-label">Як у каналі</span></label>
+        <label class="form-check m-0"><input class="form-check-input" type="radio" name="tpl_mode" value="own" >
+          <span class="form-check-label">Свій для цього постачальника</span></label>
+      </div>
+      <div class="sup-tpl">
+<div class="look" data-look>
+  
+  <div class="post-strip">
+    <button type="button" class="strip-nav" data-look-prev aria-label="Новіший пост"><i class="ti ti-chevron-left"></i></button>
+    <div class="post-thumbs">
+      
+      <button type="button" class="post-thumb on" data-post="0" aria-label="Пост 1: Kelly 20 Mini Beige Epsom GHW">
+        <img src="media/demo/kelly-beige.jpg" alt="" loading="lazy"></button>
+      
+      <button type="button" class="post-thumb " data-post="1" aria-label="Пост 2: Constance 24 Craie Epsom PHW">
+        <img src="media/demo/constance-white.jpg" alt="" loading="lazy"></button>
+      
+      <button type="button" class="post-thumb " data-post="2" aria-label="Пост 3: Birkin 25 Lime Epsom PHW">
+        <img src="media/demo/birkin-lime.jpg" alt="" loading="lazy"></button>
+      
+      <button type="button" class="post-thumb " data-post="3" aria-label="Пост 4: Birkin 30 Rose Epsom PHW">
+        <img src="media/demo/birkin-pink.jpg" alt="" loading="lazy"></button>
+      
+      <button type="button" class="post-thumb " data-post="4" aria-label="Пост 5: Bolide 31 Craie Clemence PHW">
+        <img src="media/demo/bolide-white.jpg" alt="" loading="lazy"></button>
+      
+      <button type="button" class="post-thumb " data-post="5" aria-label="Пост 6: Vintage tote Gold leather">
+        <img src="media/demo/tote-brown.jpg" alt="" loading="lazy"></button>
+      
+      <button type="button" class="post-thumb " data-post="6" aria-label="Пост 7: Constance 18 Gold Epsom GHW">
+        <img src="media/demo/constance-gold.jpg" alt="" loading="lazy"></button>
+      
+      <button type="button" class="post-thumb " data-post="7" aria-label="Пост 8: B35 Rose Togo PHW">
+        <img src="media/demo/birkin-rose-1.jpg" alt="" loading="lazy"></button>
+      
+    </div>
+    <button type="button" class="strip-nav" data-look-next aria-label="Старіший пост"><i class="ti ti-chevron-right"></i></button>
+  </div>
+  
+  <div class="tg-screen">
+    <div class="tg-post">
+      <img src="media/demo/kelly-beige.jpg" alt="" data-look-img >
+      <div class="ped" data-ped>
+        <div class="ped-back" data-ped-back aria-hidden="true"></div>
+        <textarea class="ped-in" data-ped-in spellcheck="false" rows="4" aria-label="Пост — правиться як текст"></textarea>
+      </div>
+      <div class="tg-text" data-look-text hidden></div>
+    </div>
+  </div>
+  <div class="ped-parts" data-ped-parts hidden></div>
+  
+  <button type="button" class="btn clean-btn" data-clean-btn><i class="ti ti-scissors me-1"></i><span>Прибрати зайве</span></button>
+  <div class="clean-hint">Натисніть на те, що прибрати з усіх його постів</div>
+  <div class="strip" hidden>
+    <div class="strip-title">Прибирається з усіх його постів</div>
+    <div class="strip-chips" data-strip-chips></div>
+  </div>
+  <input type="hidden" name="strip_words" value='[]'>
+  <input type="hidden" name="strip_lines" value='[]'>
+  
+  <input type="hidden" name="look_template" value="{title}
+{conditions}
+
+{price}
+
+{tag}" data-look-tpl>
+  <script type="application/json" data-look-tpl-json>"{title}\n{conditions}\n\n{price}\n\n{tag}"</script>
+  <script type="application/json" data-look-posts>[{"conditions": ["very good"], "photo": "media/demo/kelly-beige.jpg", "price": "10150\u20ac", "tag": "#milano", "title": "Kelly 20 Mini Beige Epsom GHW"}, {"conditions": ["excellent"], "photo": "media/demo/constance-white.jpg", "price": "11750\u20ac", "tag": "#milano", "title": "Constance 24 Craie Epsom PHW"}, {"conditions": ["new, full set"], "photo": "media/demo/birkin-lime.jpg", "price": "18600\u20ac", "tag": "#milano", "title": "Birkin 25 Lime Epsom PHW"}, {"conditions": ["9.8 full set"], "photo": "media/demo/birkin-pink.jpg", "price": "16850\u20ac", "tag": "#milano", "title": "Birkin 30 Rose Epsom PHW"}, {"conditions": ["excellent"], "photo": "media/demo/bolide-white.jpg", "price": "8550\u20ac", "tag": "#milano", "title": "Bolide 31 Craie Clemence PHW"}, {"conditions": ["used, good condition"], "photo": "media/demo/tote-brown.jpg", "price": "3150\u20ac", "tag": "#milano", "title": "Vintage tote Gold leather"}, {"conditions": ["New, full set"], "photo": "media/demo/constance-gold.jpg", "price": "12300\u20ac", "tag": "#milano", "title": "Constance 18 Gold Epsom GHW"}, {"conditions": ["9.8 Box, dustbag"], "photo": "media/demo/birkin-rose-1.jpg", "price": "18250\u20ac", "tag": "#milano", "title": "B35 Rose Togo PHW"}]</script>
+  <script type="application/json" data-look-channel>"{title}\n{conditions}\n\n{price}\n\n{tag}"</script>
+</div></div>
+      
+      <div class="drop-word mt-3">
+        <div><label class="form-label" for="like_new_word">Не писати слово<button type="button" class="hint-btn" data-title="Не писати слово, якщо штамп" data-hint="Якщо це слово є у вигляді поста (наприклад, «Like New»), а в товарі штамп із цього списку — слово в пост не піде. В інших товарах цього постачальника воно лишається." aria-label="Що це: Не писати слово, якщо штамп"><i class="ti ti-info-circle"></i></button></label>
+          <input id="like_new_word" name="like_new_word" class="form-control" value="Like New"
+                 placeholder="Like New" autocomplete="off"></div>
+        <div><label class="form-label" for="like_new_stamps">якщо штамп <span class="label-note">через кому</span></label>
+          <input id="like_new_stamps" name="like_new_stamps" class="form-control" value=""
+                 placeholder="K, G, B" autocomplete="off" autocapitalize="characters"></div>
+      </div>
+      <div class="form-hint mt-2">Штамп у квадраті (□K) — інший рік: там слово лишається.</div>
+    </div>
+  </div>
+
+  
+
+
+  <details class="card mb-3 advanced">
+    <summary class="card-body">Додатково</summary>
+    <div class="card-body pt-0">
+      <div class="row g-3">
+        <div class="col-sm-6">
+          <label class="form-label" for="base_currency">Яку ціну брати, якщо в пості кілька валют<button type="button" class="hint-btn" data-title="Яку ціну брати, якщо в пості кілька валют" data-hint="Постачальник часто пише ціну в двох валютах («Usd 19 500 / Hkd 153 000»). Тут — яку з них брати за основу. Якщо її в пості немає, панель бере євро, потім долар; якщо й цього немає — чекає на вас." aria-label="Що це: Яку ціну брати, якщо в пості кілька валют"><i class="ti ti-info-circle"></i></button></label>
+          <select id="base_currency" name="base_currency" class="form-select formula-input">
+            <option selected>EUR</option><option >USD</option><option >SGD</option><option >GBP</option><option >CHF</option><option >AED</option><option >HKD</option><option >UAH</option>
+          </select>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label" for="rounding">Округлювати ціну</label>
+          <select id="rounding" name="rounding" class="form-select formula-input">
+            
+            
+            <option value="1" >не округлювати</option>
+            
+            <option value="10" >до десятків (20 310)</option>
+            
+            <option value="50" selected>до 50 (20 350)</option>
+            
+            <option value="100" >до сотень (20 300)</option>
+            
+          </select>
+        </div>
+        <div class="col-12 d-flex align-items-start gap-1">
+          <label class="form-check form-switch mb-0">
+            <input class="form-check-input" type="checkbox" name="price_thousands" >
+            <span class="form-check-label">Число без валюти — ціна в тисячах</span>
+            <span class="form-check-description">«B30 Gold Togo G 20» — це 20 000.</span>
+          </label><button type="button" class="hint-btn" data-title="Число без валюти — ціна в тисячах" data-hint="Для постачальника, який пише ціну просто числом: «B30 Gold Togo G 20» — це 20 000, «a 18.5» — 18 500. Валюта — та, що вибрана вище.
+
+Число одразу після моделі («Birkin 30») — розмір, не ціна. Рік і дата — теж ні. Кілька різних чисел в одному пості — ціну впишете самі." aria-label="Що це: Число без валюти — ціна в тисячах"><i class="ti ti-info-circle"></i></button>
+        </div>
+        <div class="col-12 d-flex align-items-start gap-1">
+          <label class="form-check form-switch mb-0">
+            <input class="form-check-input" type="checkbox" name="autopublish" >
+            <span class="form-check-label">Публікувати без мого підтвердження</span>
+            <span class="form-check-description">Нові товари цього постачальника одразу підуть у канал, без вашої перевірки.</span>
+          </label><button type="button" class="hint-btn" data-title="Без мого підтвердження" data-hint="Нові товари цього постачальника одразу підуть у канал — без вашої перевірки. Панель усе одно зупинить товар і покаже вам, якщо: не впізнала ціну чи шкіру, не знає рік, ціна дорога для року, така сумка вже в каналі, або це не Hermès." aria-label="Що це: Без мого підтвердження"><i class="ti ti-info-circle"></i></button>
+        </div>
+        
+        <input type="hidden" name="chat_id" value="120363000000000003@g.us">
+        
+      </div>
+    </div>
+  </details>
+
+  <div class="d-flex gap-2 form-actions">
+    <button type="submit" class="btn btn-primary btn-lg"><i class="ti ti-check me-1"></i>Зберегти</button>
+    <a href="index.html#card-7" class="btn btn-lg">Скасувати</a>
+  </div>
+</form>
+
+<script src="static/tiers.js?v=1797242317" defer></script>
+<script src="static/leather-rules.js?v=1797242317" defer></script>
+<script src="static/cheap-rules.js?v=1797242317" defer></script>
+<script>
+  // Подписи — под выбранный способ и валюту
+  (function () {
+    const form = document.getElementById('channel-form');
+    const SYM = {"EUR": "\u20ac", "GBP": "\u00a3", "UAH": "\u20b4", "USD": "$"};
+    function sync() {
+      const type = (form.querySelector('input[name=formula_type]:checked') || {}).value;
+      const target = form.querySelector('[name=target_currency]').value;
+      const cur = target || form.querySelector('[name=base_currency]').value;
+      form.querySelectorAll('.cur-sym').forEach(el => { el.textContent = SYM[cur] || cur; });
+      const base = form.querySelector('[name=base_currency]').value;
+      form.querySelectorAll('.base-sym').forEach(el => { el.textContent = SYM[base] || base; });
+      const one = (SYM[cur] || cur) === (SYM[base] || base);   // одна валюта — «Пороги в €» без выбора
+      form.querySelectorAll('.tier-cur-pick').forEach(el => { el.hidden = one; });
+      form.querySelectorAll('.tier-cur-one').forEach(el => { el.hidden = !one; });
+      form.querySelectorAll('[data-label-' + type + ']').forEach(el => {
+        el.textContent = el.getAttribute('data-label-' + type).replace('{sym}', SYM[cur] || cur);
+      });
+    }
+    form.addEventListener('change', sync);
+    sync();
+  })();
+</script>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="toast" class="app-toast" role="status" aria-live="polite" hidden></div>
+
+<div id="dialog-slot"></div>
+
+<dialog class="hint-dialog" id="hint-dialog" aria-labelledby="hint-title">
+  <div class="hint-head"><h3 class="hint-title" id="hint-title"></h3>
+    <button type="button" class="hint-close" aria-label="Закрити" onclick="this.closest('dialog').close()"><i class="ti ti-x"></i></button></div>
+  <div class="hint-body" id="hint-body"></div>
+</dialog>
+<script>
+  (function () {
+    const toast = document.getElementById('toast');
+    let timer;
+    function show(text) {
+      toast.textContent = text;
+      toast.hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => { toast.hidden = true; }, 6000);
+    }
+    document.body.addEventListener('panel:toast', e => show(e.detail));   // сообщения из скриптов страниц (queue.js)
+    document.body.addEventListener('click', (e) => {
+      const b = e.target.closest('.hint-btn');
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      const d = document.getElementById('hint-dialog');
+      d.querySelector('#hint-title').textContent = b.dataset.title;
+      d.querySelector('#hint-body').textContent = b.dataset.hint;   // textContent — \n сохраняется через CSS pre-line
+      d.showModal();
+      d.addEventListener('click', ev => { if (ev.target === d) d.close(); }, { once: true });
+    });
+    document.body.addEventListener('htmx:afterSwap', (e) => {
+      if (e.detail.target.id !== 'dialog-slot') return;
+      const d = e.detail.target.querySelector('dialog');
+      if (d && !d.open) d.showModal();
+    });
+    // «Детальніше» на компьютере раскрывается поверх карточек ниже, ряд не растёт (03.11.2026):
+    // карточке ставим отступ снизу «минус на сколько выросла». Телефон (один столбик) — как было.
+    const wide = matchMedia('(min-width: 576px)');   // от 2 карточек в ряд (row-cols-sm-2)
+    const grown = new ResizeObserver(() => lift());   // текст правят — карточка растёт
+    function lift() {
+      document.querySelectorAll('.row-cards > .col').forEach(col => {
+        const d = col.querySelector('.card-details');
+        const extra = d && d.open && wide.matches ? d.offsetHeight - d.querySelector('summary').offsetHeight : 0;
+        col.style.marginBottom = extra ? `-${extra}px` : '';
+        col.classList.toggle('is-lifted', extra > 0);
+        if (d && d.open) grown.observe(d);
+      });
+    }
+    document.addEventListener('toggle', e => { if (e.target.matches?.('.card-details')) lift(); }, true);
+    document.body.addEventListener('htmx:afterSettle', lift);   // карточку заменили ответом сервера
+    wide.addEventListener('change', lift);
+    lift();
+    document.body.addEventListener('htmx:sendError', () =>
+      show('Немає зв\'язку — не відправлено. Спробуйте ще раз.'));
+    document.body.addEventListener('htmx:responseError', (e) => {
+      const xhr = e.detail.xhr;
+      if (xhr.status === 401) return;  // вход истёк — панель сама переведёт на логин
+      let text = 'Не вдалося. Спробуйте ще раз.';
+      try { const d = JSON.parse(xhr.responseText).detail; if (typeof d === 'string') text = d; } catch (_) {}
+      show(text);
+    });
+  })();
+</script>
+</body>
+</html>

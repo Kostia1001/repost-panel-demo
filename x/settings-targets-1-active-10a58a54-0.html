@@ -1,0 +1,226 @@
+
+
+<div id="targets-box">
+  <div class="ch-top">
+    <div class="set-sub">Ваші канали <span class="count">· 2</span></div>
+    
+    <button type="button" class="btn btn-primary" onclick="chAdd()"><i class="ti ti-plus me-1"></i>Додати канал</button>
+    
+  </div>
+
+  <div class="ch-add" id="ch-add" hidden>
+    
+    <div class="tg-how">
+      <i class="ti ti-brand-telegram"></i>
+      <div>
+        <div>У Telegram: ваш канал → Адміністратори → Додати адміністратора → бот</div>
+        
+        <div class="tg-bot">@oksamyt_demo_bot
+          <button type="button" class="btn btn-ghost-secondary"
+                  onclick="navigator.clipboard.writeText('@oksamyt_demo_bot').then(() => { this.lastChild.textContent = 'Скопійовано'; })"><i class="ti ti-copy me-1"></i><span>Скопіювати</span></button>
+        </div>
+        
+      </div>
+    </div>
+    
+    <details class="tg-link" >
+      <summary>Каналу немає в списку</summary>
+      <div class="input-group mt-2">
+        <input id="target_link" name="target_link" class="form-control" placeholder="https://t.me/…" autocomplete="off"
+               onkeydown="if (event.key === 'Enter') { event.preventDefault(); this.nextElementSibling.click(); }">
+        <button type="button" class="btn btn-primary" hx-post="/settings/targets" hx-include="#target_link"
+                hx-target="#targets-box" hx-swap="outerHTML" hx-disabled-elt="this">Додати</button>
+      </div>
+    </details>
+    
+  </div>
+  
+
+  
+  <div class="ch-list">
+    
+    <div class="ch  " id="tg-1">
+      <div class="ch-row" onclick="chToggle(event, this)">
+        <span class="ch-dot ok">
+          <i class="ti ti-check"></i>
+        </span>
+        <div class="ch-name"><i class="ti ti-brand-telegram ch-kind"></i>Оксамит · сумки</div>
+        <div class="ch-info" id="tg-info-1">
+Усі постачальники</div>
+        <div class="ch-end">
+          
+          <label class="form-check form-switch m-0" title="Публікувати сюди">
+            
+            <input class="form-check-input" type="checkbox" aria-label="Публікувати в «Оксамит · сумки»" checked
+                   hx-post="/settings/targets/1/active" hx-trigger="toggle" hx-target="#targets-box" hx-swap="outerHTML"
+                   hx-vals='js:{"active": this.checked ? "1" : "0"}' data-confirm="Вимкнути «Оксамит · сумки»? Товари, що ще не пішли сюди, сюди вже не підуть."
+                   onchange="if (!this.checked && !confirm(this.dataset.confirm)) { this.checked = true; return; } htmx.trigger(this, 'toggle')">
+          </label>
+          <i class="ti ti-chevron-down ch-chev" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <form class="ch-body" hx-post="/settings/targets/1/save" hx-target="#tg-state-1" hx-swap="innerHTML">
+        
+        <div>
+          <div>
+            
+            <div class="form-label">Які товари</div>
+            <div class="d-flex gap-3 flex-wrap">
+              <label class="form-check m-0"><input class="form-check-input" type="radio" name="who" value="all" checked>
+                <span class="form-check-label">Від усіх постачальників</span></label>
+              <label class="form-check m-0"><input class="form-check-input" type="radio" name="who" value="some" >
+                <span class="form-check-label">Вибрати</span></label>
+            </div>
+            <div class="sup-pick">
+              
+              <label><input type="checkbox" name="suppliers" value="4" >Dubai Bag Club</label>
+              
+              <label><input type="checkbox" name="suppliers" value="2" >HK Luxury House</label>
+              
+              <label><input type="checkbox" name="suppliers" value="3" >Milano Pre-Loved</label>
+              
+              <label><input type="checkbox" name="suppliers" value="1" >Paris Vintage Bags</label>
+              
+              <label><input type="checkbox" name="suppliers" value="5" >Tokyo Resale Room</label>
+              
+            </div>
+          </div>
+          <div class="mt-3">
+            <div class="form-label">Вигляд поста в цьому каналі</div>
+            
+<div class="look" data-look>
+  
+  <div class="tg-screen">
+    <div class="tg-post">
+      <img src="static/look-sample.jpg?v=1797242317" alt="" data-look-img >
+      <div class="ped" data-ped>
+        <div class="ped-back" data-ped-back aria-hidden="true"></div>
+        <textarea class="ped-in" data-ped-in spellcheck="false" rows="4" aria-label="Пост — правиться як текст"></textarea>
+      </div>
+      <div class="tg-text" data-look-text hidden></div>
+    </div>
+  </div>
+  <div class="ped-parts" data-ped-parts hidden></div>
+  
+  <input type="hidden" name="look_template" value="{title}
+{conditions}
+
+{price}
+
+{tag}" data-look-tpl>
+  <script type="application/json" data-look-tpl-json>"{title}\n{conditions}\n\n{price}\n\n{tag}"</script>
+  <script type="application/json" data-look-posts>[{"conditions": ["Stamp W", "Full set"], "photo": "static/look-sample.jpg?v=1797242317", "price": "11490\u20ac", "tag": "#hermes", "title": "Birkin 35 Etoupe Togo PHW"}]</script>
+  
+</div>
+          </div>
+        </div>
+
+        <div class="ch-foot">
+          <button type="submit" class="btn btn-primary"><i class="ti ti-check me-1"></i>Зберегти</button>
+          <span class="save-state" id="tg-state-1" aria-live="polite"></span>
+          
+          <button type="button" class="btn btn-ghost-danger btn-sm ch-remove"
+                  hx-post="/settings/targets/1/remove" hx-target="#targets-box" hx-swap="outerHTML"
+                  hx-confirm="Відключити «Оксамит · сумки»? Панель перестане туди публікувати.">
+            <i class="ti ti-plug-off me-1"></i>Відключити канал
+          </button>
+        </div>
+      </form>
+    </div>
+    
+    <div class="ch  " id="tg-2">
+      <div class="ch-row" onclick="chToggle(event, this)">
+        <span class="ch-dot ok">
+          <i class="ti ti-check"></i>
+        </span>
+        <div class="ch-name"><i class="ti ti-brand-telegram ch-kind"></i>Оксамит · Kelly</div>
+        <div class="ch-info" id="tg-info-2">
+Тільки: Paris Vintage Bags, HK Luxury House</div>
+        <div class="ch-end">
+          
+          <label class="form-check form-switch m-0" title="Публікувати сюди">
+            
+            <input class="form-check-input" type="checkbox" aria-label="Публікувати в «Оксамит · Kelly»" checked
+                   hx-post="/settings/targets/2/active" hx-trigger="toggle" hx-target="#targets-box" hx-swap="outerHTML"
+                   hx-vals='js:{"active": this.checked ? "1" : "0"}' data-confirm="Вимкнути «Оксамит · Kelly»? Товари, що ще не пішли сюди, сюди вже не підуть."
+                   onchange="if (!this.checked && !confirm(this.dataset.confirm)) { this.checked = true; return; } htmx.trigger(this, 'toggle')">
+          </label>
+          <i class="ti ti-chevron-down ch-chev" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <form class="ch-body" hx-post="/settings/targets/2/save" hx-target="#tg-state-2" hx-swap="innerHTML">
+        
+        <div>
+          <div>
+            
+            <div class="form-label">Які товари</div>
+            <div class="d-flex gap-3 flex-wrap">
+              <label class="form-check m-0"><input class="form-check-input" type="radio" name="who" value="all" >
+                <span class="form-check-label">Від усіх постачальників</span></label>
+              <label class="form-check m-0"><input class="form-check-input" type="radio" name="who" value="some" checked>
+                <span class="form-check-label">Вибрати</span></label>
+            </div>
+            <div class="sup-pick">
+              
+              <label><input type="checkbox" name="suppliers" value="4" >Dubai Bag Club</label>
+              
+              <label><input type="checkbox" name="suppliers" value="2" checked>HK Luxury House</label>
+              
+              <label><input type="checkbox" name="suppliers" value="3" >Milano Pre-Loved</label>
+              
+              <label><input type="checkbox" name="suppliers" value="1" checked>Paris Vintage Bags</label>
+              
+              <label><input type="checkbox" name="suppliers" value="5" >Tokyo Resale Room</label>
+              
+            </div>
+          </div>
+          <div class="mt-3">
+            <div class="form-label">Вигляд поста в цьому каналі</div>
+            
+<div class="look" data-look>
+  
+  <div class="tg-screen">
+    <div class="tg-post">
+      <img src="static/look-sample.jpg?v=1797242317" alt="" data-look-img >
+      <div class="ped" data-ped>
+        <div class="ped-back" data-ped-back aria-hidden="true"></div>
+        <textarea class="ped-in" data-ped-in spellcheck="false" rows="4" aria-label="Пост — правиться як текст"></textarea>
+      </div>
+      <div class="tg-text" data-look-text hidden></div>
+    </div>
+  </div>
+  <div class="ped-parts" data-ped-parts hidden></div>
+  
+  <input type="hidden" name="look_template" value="{title}
+{conditions}
+
+{price}
+
+{tag}" data-look-tpl>
+  <script type="application/json" data-look-tpl-json>"{title}\n{conditions}\n\n{price}\n\n{tag}"</script>
+  <script type="application/json" data-look-posts>[{"conditions": ["Stamp W", "Full set"], "photo": "static/look-sample.jpg?v=1797242317", "price": "11490\u20ac", "tag": "#hermes", "title": "Birkin 35 Etoupe Togo PHW"}]</script>
+  
+</div>
+          </div>
+        </div>
+
+        <div class="ch-foot">
+          <button type="submit" class="btn btn-primary"><i class="ti ti-check me-1"></i>Зберегти</button>
+          <span class="save-state" id="tg-state-2" aria-live="polite"></span>
+          
+          <button type="button" class="btn btn-ghost-danger btn-sm ch-remove"
+                  hx-post="/settings/targets/2/remove" hx-target="#targets-box" hx-swap="outerHTML"
+                  hx-confirm="Відключити «Оксамит · Kelly»? Панель перестане туди публікувати.">
+            <i class="ti ti-plug-off me-1"></i>Відключити канал
+          </button>
+        </div>
+      </form>
+    </div>
+    
+  </div>
+  
+  
+  <span id="sum-pub-d" class="sum-text" hx-swap-oob="true"><span class="acc-dot ok"></span>2 канали · одразу після схвалення</span><span id="sum-pub-m" class="sum-text" hx-swap-oob="true"><span class="acc-dot ok"></span>2 канали · одразу після схвалення</span><span id="sum-alerts-d" class="sum-text" hx-swap-oob="true"><span class="acc-dot ok"></span>Telegram: Оксамит · про нові товари — так</span><span id="sum-alerts-m" class="sum-text" hx-swap-oob="true"><span class="acc-dot ok"></span>Telegram: Оксамит · про нові товари — так</span><span id="sum-renames-d" class="sum-text" hx-swap-oob="true">Як у постачальників</span><span id="sum-renames-m" class="sum-text" hx-swap-oob="true">Як у постачальників</span><span id="sum-leathers-d" class="sum-text" hx-swap-oob="true">Звичайна: 24 · Страус: 2 · Дорога: 12</span><span id="sum-leathers-m" class="sum-text" hx-swap-oob="true">Звичайна: 24 · Страус: 2 · Дорога: 12</span><span id="sum-login-d" class="sum-text" hx-swap-oob="true"></span><span id="sum-login-m" class="sum-text" hx-swap-oob="true"></span>
+</div>

@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <script src="demo-map.js"></script>
+  <script src="demo.js"></script>
+  <link rel="stylesheet" href="demo.css">
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <link rel="manifest" href="static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="static/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="static/icons/icon-192.png">
+  <meta name="theme-color" content="#43040A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Панель">
+  <title>Налаштування</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.5.1/dist/css/tabler.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.48.0/dist/tabler-icons.min.css">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
+  <link rel="stylesheet" href="static/panel.css?v=1797242317">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.5.1/dist/js/tabler.min.js" defer></script>
+  <script type="module" src="static/photo-zoom.js?v=1797242317"></script>
+  <script src="static/post-look.js?v=1797242317" defer></script>
+</head>
+<body>
+<div class="page">
+  <header class="navbar navbar-expand-md d-print-none">
+    <div class="container-xl">
+      <a href="index.html" class="navbar-brand navbar-brand-autodark pe-0 pe-md-3">
+        
+        <img src="static/brand/mark-96.png" class="brand-logo" width="32" height="32" alt="Оксамит">
+      </a>
+      <div class="navbar-nav flex-row order-md-last align-items-center gap-2">
+        
+<a href="whatsapp.html" id="wa-nav" 
+   class="btn tap-44 btn-ghost-success"
+   title="WhatsApp: Працює">
+  <span class="status-dot status-green me-2"></span>
+  <span class="d-none d-sm-inline">WhatsApp</span>
+</a>
+        <form method="post" action="/logout" class="m-0">
+          <button class="btn btn-ghost-secondary tap-44" title="Вийти" aria-label="Вийти"><i class="ti ti-logout"></i></button>
+        </form>
+      </div>
+      <div class="collapse navbar-collapse" id="nav">
+        
+        
+        <ul class="navbar-nav">
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="index.html">
+              <span class="nav-link-icon"><i class="ti ti-inbox"></i></span>
+              <span class="nav-link-title">Нові товари</span>
+            </a>
+          </li>
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="channels.html">
+              <span class="nav-link-icon"><i class="ti ti-building-store"></i></span>
+              <span class="nav-link-title">Постачальники</span>
+            </a>
+          </li>
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="history.html">
+              <span class="nav-link-icon"><i class="ti ti-history"></i></span>
+              <span class="nav-link-title">Історія</span>
+            </a>
+          </li>
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="stats.html">
+              <span class="nav-link-icon"><i class="ti ti-chart-bar"></i></span>
+              <span class="nav-link-title">Статистика</span>
+            </a>
+          </li>
+          
+          <li class="nav-item active">
+            <a class="nav-link" href="settings.html">
+              <span class="nav-link-icon"><i class="ti ti-settings"></i></span>
+              <span class="nav-link-title">Налаштування</span>
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+  </header>
+  
+  <nav class="tabbar d-print-none" aria-label="Розділи">
+    
+    <a href="index.html" class=""
+       ><i class="ti ti-inbox"></i>Нові товари</a>
+    
+    <a href="channels.html" class=""
+       ><i class="ti ti-building-store"></i>Постачальники</a>
+    
+    <a href="history.html" class=""
+       ><i class="ti ti-history"></i>Історія</a>
+    
+    <a href="stats.html" class=""
+       ><i class="ti ti-chart-bar"></i>Статистика</a>
+    
+    <a href="settings.html" class="on"
+       aria-current="page"><i class="ti ti-settings"></i>Налаштування</a>
+    
+  </nav>
+
+  <div class="page-wrapper">
+    
+    
+    
+    
+    
+    
+
+    <div class="page-header d-print-none">
+      <div class="container-xl">
+        <div class="row g-2 align-items-center">
+          <div class="col">
+            <h2 class="page-title">Налаштування</h2>
+            
+          </div>
+          <div class="col-auto ms-auto"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="container-xl">
+        
+
+
+
+
+
+
+<div class="srows">
+
+  
+<section class="srow" id="s-pub">
+  <div class="srow-head">
+    <div class="srow-title"><i class="ti ti-send"></i>Публікація<button type="button" class="hint-btn" data-title="Публікація" data-hint="Куди йдуть схвалені товари. Бот @LuxuryAlert19_bot публікує у ваш Telegram-канал — для цього він має бути там адміністратором. Тут же — спільний вигляд поста для всіх постачальників." aria-label="Що це: Публікація"><i class="ti ti-info-circle"></i></button></div>
+    <div class="srow-sum"><span id="sum-pub-d" class="sum-text"><span class="acc-dot ok"></span>2 канали · одразу після схвалення</span></div>
+  </div>
+  <details class="acc srow-card">
+    <summary>
+      <span class="acc-ic"><i class="ti ti-send"></i></span>
+      <span class="acc-text"><span class="acc-title">Публікація<button type="button" class="hint-btn" data-title="Публікація" data-hint="Куди йдуть схвалені товари. Бот @LuxuryAlert19_bot публікує у ваш Telegram-канал — для цього він має бути там адміністратором. Тут же — спільний вигляд поста для всіх постачальників." aria-label="Що це: Публікація"><i class="ti ti-info-circle"></i></button></span><span class="acc-sum"><span id="sum-pub-m" class="sum-text"><span class="acc-dot ok"></span>2 канали · одразу після схвалення</span></span></span>
+      <i class="ti ti-chevron-down acc-chev"></i>
+    </summary>
+    <div class="acc-body">
+    
+
+<div id="targets-box">
+  <div class="ch-top">
+    <div class="set-sub">Ваші канали <span class="count">· 2</span></div>
+    
+    <button type="button" class="btn btn-primary" onclick="chAdd()"><i class="ti ti-plus me-1"></i>Додати канал</button>
+    
+  </div>
+
+  <div class="ch-add" id="ch-add" hidden>
+    
+    <div class="tg-how">
+      <i class="ti ti-brand-telegram"></i>
+      <div>
+        <div>У Telegram: ваш канал → Адміністратори → Додати адміністратора → бот</div>
+        
+        <div class="tg-bot">@oksamyt_demo_bot
+          <button type="button" class="btn btn-ghost-secondary"
+                  onclick="navigator.clipboard.writeText('@oksamyt_demo_bot').then(() => { this.lastChild.textContent = 'Скопійовано'; })"><i class="ti ti-copy me-1"></i><span>Скопіювати</span></button>
+        </div>
+        
+      </div>
+    </div>
+    
+    <details class="tg-link" >
+      <summary>Каналу немає в списку</summary>
+      <div class="input-group mt-2">
+        <input id="target_link" name="target_link" class="form-control" placeholder="https://t.me/…" autocomplete="off"
+               onkeydown="if (event.key === 'Enter') { event.preventDefault(); this.nextElementSibling.click(); }">
+        <button type="button" class="btn btn-primary" hx-post="/settings/targets" hx-include="#target_link"
+                hx-target="#targets-box" hx-swap="outerHTML" hx-disabled-elt="this">Додати</button>
+      </div>
+    </details>
+    
+  </div>
+  
+
+  
+  <div class="ch-list">
+    
+    <div class="ch  " id="tg-1">
+      <div class="ch-row" onclick="chToggle(event, this)">
+        <span class="ch-dot ok">
+          <i class="ti ti-check"></i>
+        </span>
+        <div class="ch-name"><i class="ti ti-brand-telegram ch-kind"></i>Оксамит · сумки</div>
+        <div class="ch-info" id="tg-info-1">
+Усі постачальники</div>
+        <div class="ch-end">
+          
+          <label class="form-check form-switch m-0" title="Публікувати сюди">
+            
+            <input class="form-check-input" type="checkbox" aria-label="Публікувати в «Оксамит · сумки»" checked
+                   hx-post="/settings/targets/1/active" hx-trigger="toggle" hx-target="#targets-box" hx-swap="outerHTML"
+                   hx-vals='js:{"active": this.checked ? "1" : "0"}' data-confirm="Вимкнути «Оксамит · сумки»? Товари, що ще не пішли сюди, сюди вже не підуть."
+                   onchange="if (!this.checked && !confirm(this.dataset.confirm)) { this.checked = true; return; } htmx.trigger(this, 'toggle')">
+          </label>
+          <i class="ti ti-chevron-down ch-chev" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <form class="ch-body" hx-post="/settings/targets/1/save" hx-target="#tg-state-1" hx-swap="innerHTML">
+        
+        <div>
+          <div>
+            
+            <div class="form-label">Які товари</div>
+            <div class="d-flex gap-3 flex-wrap">
+              <label class="form-check m-0"><input class="form-check-input" type="radio" name="who" value="all" checked>
+                <span class="form-check-label">Від усіх постачальників</span></label>
+              <label class="form-check m-0"><input class="form-check-input" type="radio" name="who" value="some" >
+                <span class="form-check-label">Вибрати</span></label>
+            </div>
+            <div class="sup-pick">
+              
+              <label><input type="checkbox" name="suppliers" value="4" >Dubai Bag Club</label>
+              
+              <label><input type="checkbox" name="suppliers" value="2" >HK Luxury House</label>
+              
+              <label><input type="checkbox" name="suppliers" value="3" >Milano Pre-Loved</label>
+              
+              <label><input type="checkbox" name="suppliers" value="1" >Paris Vintage Bags</label>
+              
+              <label><input type="checkbox" name="suppliers" value="5" >Tokyo Resale Room</label>
+              
+            </div>
+          </div>
+          <div class="mt-3">
+            <div class="form-label">Вигляд поста в цьому каналі</div>
+            
+<div class="look" data-look>
+  
+  <div class="tg-screen">
+    <div class="tg-post">
+      <img src="static/look-sample.jpg?v=1797242317" alt="" data-look-img >
+      <div class="ped" data-ped>
+        <div class="ped-back" data-ped-back aria-hidden="true"></div>
+        <textarea class="ped-in" data-ped-in spellcheck="false" rows="4" aria-label="Пост — правиться як текст"></textarea>
+      </div>
+      <div class="tg-text" data-look-text hidden></div>
+    </div>
+  </div>
+  <div class="ped-parts" data-ped-parts hidden></div>
+  
+  <input type="hidden" name="look_template" value="{title}
+{conditions}
+
+{price}
+
+{tag}" data-look-tpl>
+  <script type="application/json" data-look-tpl-json>"{title}\n{conditions}\n\n{price}\n\n{tag}"</script>
+  <script type="application/json" data-look-posts>[{"conditions": ["Stamp W", "Full set"], "photo": "static/look-sample.jpg?v=1797242317", "price": "11490\u20ac", "tag": "#hermes", "title": "Birkin 35 Etoupe Togo PHW"}]</script>
+  
+</div>
+          </div>
+        </div>
+
+        <div class="ch-foot">
+          <button type="submit" class="btn btn-primary"><i class="ti ti-check me-1"></i>Зберегти</button>
+          <span class="save-state" id="tg-state-1" aria-live="polite"></span>
+          
+          <button type="button" class="btn btn-ghost-danger btn-sm ch-remove"
+                  hx-post="/settings/targets/1/remove" hx-target="#targets-box" hx-swap="outerHTML"
+                  hx-confirm="Відключити «Оксамит · сумки»? Панель перестане туди публікувати.">
+            <i class="ti ti-plug-off me-1"></i>Відключити канал
+          </button>
+        </div>
+      </form>
+    </div>
+    
+    <div class="ch  " id="tg-2">
+      <div class="ch-row" onclick="chToggle(event, this)">
+        <span class="ch-dot ok">
+          <i class="ti ti-check"></i>
+        </span>
+        <div class="ch-name"><i class="ti ti-brand-telegram ch-kind"></i>Оксамит · Kelly</div>
+        <div class="ch-info" id="tg-info-2">
+Тільки: Paris Vintage Bags, HK Luxury House</div>
+        <div class="ch-end">
+          
+          <label class="form-check form-switch m-0" title="Публікувати сюди">
+            
+            <input class="form-check-input" type="checkbox" aria-label="Публікувати в «Оксамит · Kelly»" checked
+                   hx-post="/settings/targets/2/active" hx-trigger="toggle" hx-target="#targets-box" hx-swap="outerHTML"
+                   hx-vals='js:{"active": this.checked ? "1" : "0"}' data-confirm="Вимкнути «Оксамит · Kelly»? Товари, що ще не пішли сюди, сюди вже не підуть."
+                   onchange="if (!this.checked && !confirm(this.dataset.confirm)) { this.checked = true; return; } htmx.trigger(this, 'toggle')">
+          </label>
+          <i class="ti ti-chevron-down ch-chev" aria-hidden="true"></i>
+        </div>
+      </div>
+
+      <form class="ch-body" hx-post="/settings/targets/2/save" hx-target="#tg-state-2" hx-swap="innerHTML">
+        
+        <div>
+          <div>
+            
+            <div class="form-label">Які товари</div>
+            <div class="d-flex gap-3 flex-wrap">
+              <label class="form-check m-0"><input class="form-check-input" type="radio" name="who" value="all" >
+                <span class="form-check-label">Від усіх постачальників</span></label>
+              <label class="form-check m-0"><input class="form-check-input" type="radio" name="who" value="some" checked>
+                <span class="form-check-label">Вибрати</span></label>
+            </div>
+            <div class="sup-pick">
+              
+              <label><input type="checkbox" name="suppliers" value="4" >Dubai Bag Club</label>
+              
+              <label><input type="checkbox" name="suppliers" value="2" checked>HK Luxury House</label>
+              
+              <label><input type="checkbox" name="suppliers" value="3" >Milano Pre-Loved</label>
+              
+              <label><input type="checkbox" name="suppliers" value="1" checked>Paris Vintage Bags</label>
+              
+              <label><input type="checkbox" name="suppliers" value="5" >Tokyo Resale Room</label>
+              
+            </div>
+          </div>
+          <div class="mt-3">
+            <div class="form-label">Вигляд поста в цьому каналі</div>
+            
+<div class="look" data-look>
+  
+  <div class="tg-screen">
+    <div class="tg-post">
+      <img src="static/look-sample.jpg?v=1797242317" alt="" data-look-img >
+      <div class="ped" data-ped>
+        <div class="ped-back" data-ped-back aria-hidden="true"></div>
+        <textarea class="ped-in" data-ped-in spellcheck="false" rows="4" aria-label="Пост — правиться як текст"></textarea>
+      </div>
+      <div class="tg-text" data-look-text hidden></div>
+    </div>
+  </div>
+  <div class="ped-parts" data-ped-parts hidden></div>
+  
+  <input type="hidden" name="look_template" value="{title}
+{conditions}
+
+{price}
+
+{tag}" data-look-tpl>
+  <script type="application/json" data-look-tpl-json>"{title}\n{conditions}\n\n{price}\n\n{tag}"</script>
+  <script type="application/json" data-look-posts>[{"conditions": ["Stamp W", "Full set"], "photo": "static/look-sample.jpg?v=1797242317", "price": "11490\u20ac", "tag": "#hermes", "title": "Birkin 35 Etoupe Togo PHW"}]</script>
+  
+</div>
+          </div>
+        </div>
+
+        <div class="ch-foot">
+          <button type="submit" class="btn btn-primary"><i class="ti ti-check me-1"></i>Зберегти</button>
+          <span class="save-state" id="tg-state-2" aria-live="polite"></span>
+          
+          <button type="button" class="btn btn-ghost-danger btn-sm ch-remove"
+                  hx-post="/settings/targets/2/remove" hx-target="#targets-box" hx-swap="outerHTML"
+                  hx-confirm="Відключити «Оксамит · Kelly»? Панель перестане туди публікувати.">
+            <i class="ti ti-plug-off me-1"></i>Відключити канал
+          </button>
+        </div>
+      </form>
+    </div>
+    
+  </div>
+  
+  
+  
+</div>
+    
+    
+    <div class="acc-split">
+      <div class="set-field">
+        <div>
+          <label class="form-check form-switch m-0 ps-0 d-flex align-items-center gap-2">
+            <input id="tg_quiet" class="form-check-input m-0" type="checkbox" 
+                   hx-post="/settings/set" hx-trigger="change" hx-target="#save-quiet"
+                   hx-vals='js:{"tg_quiet": event.target.checked ? "1" : "0"}'>
+            <span class="set-label mb-0">Вночі не публікувати</span>
+          </label>
+          <div class="set-hint">Схвалене піде вранці.</div>
+        </div>
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <div class="d-flex align-items-center gap-2 quiet-range">
+            <input name="quiet_start" type="time" class="form-control time-in" value="23:00" aria-label="З"
+                   hx-post="/settings/set" hx-trigger="change" hx-target="#save-quiet">
+            <span class="text-secondary">—</span>
+            <input name="quiet_end" type="time" class="form-control time-in" value="08:00" aria-label="До"
+                   hx-post="/settings/set" hx-trigger="change" hx-target="#save-quiet">
+          </div>
+          <span class="save-state" id="save-quiet" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+  </details>
+</section>
+
+
+  
+  
+<section class="srow" id="s-renames">
+  <div class="srow-head">
+    <div class="srow-title"><i class="ti ti-replace"></i>Назви в каналі<button type="button" class="hint-btn" data-title="Назви в каналі" data-hint="Постачальники пишуть назви по-різному: «Birkin30», «birkin 30», «Kelly28». Тут — як має бути у вашому каналі: «Birkin 30 → B30». Одна таблиця для всіх постачальників.
+
+Великі й малі літери та пробіл не важливі. Змінюється лише пост у каналі — у «Детальніше» на товарі видно і пост з заміною, і оригінал постачальника.
+
+Таблиця порожня — назви йдуть як у постачальника." aria-label="Що це: Назви в каналі"><i class="ti ti-info-circle"></i></button></div>
+    <div class="srow-sum"><span id="sum-renames-d" class="sum-text">Як у постачальників</span></div>
+  </div>
+  <details class="acc srow-card">
+    <summary>
+      <span class="acc-ic"><i class="ti ti-replace"></i></span>
+      <span class="acc-text"><span class="acc-title">Назви в каналі<button type="button" class="hint-btn" data-title="Назви в каналі" data-hint="Постачальники пишуть назви по-різному: «Birkin30», «birkin 30», «Kelly28». Тут — як має бути у вашому каналі: «Birkin 30 → B30». Одна таблиця для всіх постачальників.
+
+Великі й малі літери та пробіл не важливі. Змінюється лише пост у каналі — у «Детальніше» на товарі видно і пост з заміною, і оригінал постачальника.
+
+Таблиця порожня — назви йдуть як у постачальника." aria-label="Що це: Назви в каналі"><i class="ti ti-info-circle"></i></button></span><span class="acc-sum"><span id="sum-renames-m" class="sum-text">Як у постачальників</span></span></span>
+      <i class="ti ti-chevron-down acc-chev"></i>
+    </summary>
+    <div class="acc-body">
+    <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+      <p class="text-secondary mb-0">Постачальник пише по-своєму — у ваш канал піде так, як тут.</p>
+      <span class="save-state" id="save-renames" aria-live="polite"></span>
+    </div>
+    <div class="rn" id="rn" data-renames='[]'>
+      <div class="rn-head"><span>Постачальник пише</span><span></span><span>У вашому каналі</span><span></span></div>
+    </div>
+    <div class="rn-hint">Великі й малі літери та пробіл — не важливо: «Birkin30», «birkin 30» теж стануть B30.</div>
+    
+    <div class="rn-ex" id="rn-ex" data-posts='[{"title": "Bag Black Grained \u2014 SOLD", "who": "Milano Pre-Loved"}, {"title": "Birkin30 Toile Rayures Gold PHW", "who": "HK Luxury House"}, {"title": "Kelly Picnic 25 Osier PHW", "who": "Paris Vintage Bags"}, {"title": "Birkin 30 Gris Perle Togo PHW", "who": "Dubai Bag Club"}, {"title": "Birkin 30 Blanc Togo PHW", "who": "Dubai Bag Club"}]'>
+      <div class="rn-ex-title">Так буде з останніми постами</div>
+    </div>
+    
+  </div>
+  </details>
+</section>
+
+
+  
+<section class="srow" id="s-alerts">
+  <div class="srow-head">
+    <div class="srow-title"><i class="ti ti-bell"></i>Сповіщення<button type="button" class="hint-btn" data-title="Сповіщення" data-hint="Повідомлення вам у Telegram: WhatsApp відключився; прийшли нові товари (не частіше разу на 20 хвилин, вночі — ні); у постачальника кілька товарів поспіль без ціни; не вдалося отримати курс валют; схвалені товари не йдуть у канал понад годину." aria-label="Що це: Сповіщення"><i class="ti ti-info-circle"></i></button></div>
+    <div class="srow-sum"><span id="sum-alerts-d" class="sum-text"><span class="acc-dot ok"></span>Telegram: Оксамит · про нові товари — так</span></div>
+  </div>
+  <details class="acc srow-card">
+    <summary>
+      <span class="acc-ic"><i class="ti ti-bell"></i></span>
+      <span class="acc-text"><span class="acc-title">Сповіщення<button type="button" class="hint-btn" data-title="Сповіщення" data-hint="Повідомлення вам у Telegram: WhatsApp відключився; прийшли нові товари (не частіше разу на 20 хвилин, вночі — ні); у постачальника кілька товарів поспіль без ціни; не вдалося отримати курс валют; схвалені товари не йдуть у канал понад годину." aria-label="Що це: Сповіщення"><i class="ti ti-info-circle"></i></button></span><span class="acc-sum"><span id="sum-alerts-m" class="sum-text"><span class="acc-dot ok"></span>Telegram: Оксамит · про нові товари — так</span></span></span>
+      <i class="ti ti-chevron-down acc-chev"></i>
+    </summary>
+    <div class="acc-body">
+    <div class="d-flex align-items-start justify-content-between gap-2">
+      <p class="text-secondary">У Telegram: якщо WhatsApp відключиться — прийде повідомлення.</p>
+      <span class="save-state" id="save-alerts" aria-live="polite"></span>
+    </div>
+    
+    
+    <div class="alerts-on">
+      <i class="ti ti-circle-check"></i>
+      <div>
+        <div class="fw-bold">Сповіщення підключено</div>
+        <div class="small">Отримують: Оксамит</div>
+      </div>
+    </div>
+    <button type="button" class="btn w-100 mt-3" hx-post="/settings/test-alert"
+            hx-target="#test-alert-result" hx-swap="innerHTML" hx-disabled-elt="this">
+      <i class="ti ti-send me-1"></i>Надіслати тестове повідомлення
+    </button>
+    <div id="test-alert-result" class="small mt-2" aria-live="polite"></div>
+    <div class="set-field set-field-switch">
+      <div>
+        <label class="set-label" for="notify_new">Повідомляти про нові товари</label>
+        <div class="set-hint">Не частіше разу на 20 хвилин, вночі — ні.</div>
+      </div>
+      <label class="form-check form-switch m-0">
+        <input id="notify_new" class="form-check-input" type="checkbox" checked
+               hx-post="/settings/set" hx-trigger="change" hx-target="#save-alerts"
+               hx-vals='js:{"notify_new": event.target.checked ? "1" : "0"}'>
+      </label>
+    </div>
+    <a href="https://t.me/oksamyt_demo_bot?start=demo" target="_blank" rel="noopener" class="d-inline-block small mt-1">
+      <i class="ti ti-user-plus me-1"></i>Підключити ще одну людину
+    </a>
+    
+  </div>
+  </details>
+</section>
+
+
+  
+  
+<section class="srow" id="s-leathers">
+  <div class="srow-head">
+    <div class="srow-title"><i class="ti ti-texture"></i>Шкіри<button type="button" class="hint-btn" data-title="Шкіри" data-hint="Які слова постачальників — яка шкіра: звичайна, страус чи дорога. Потрібно лише для постачальників, у яких увімкнено «Залежно від шкіри і ціни»: панель шукає ці слова в тексті поста і за типом бере націнку.
+
+Натисніть на шкіру — перенесеться в наступний тип. Слова, яких тут немає, панель не знає: такий товар отримає націнку «Шкіра не вказана», а якщо її в постачальника не задано — чекатиме з таким підписом." aria-label="Що це: Шкіри"><i class="ti ti-info-circle"></i></button></div>
+    <div class="srow-sum"><span id="sum-leathers-d" class="sum-text">Звичайна: 24 · Страус: 2 · Дорога: 12</span></div>
+  </div>
+  <details class="acc srow-card">
+    <summary>
+      <span class="acc-ic"><i class="ti ti-texture"></i></span>
+      <span class="acc-text"><span class="acc-title">Шкіри<button type="button" class="hint-btn" data-title="Шкіри" data-hint="Які слова постачальників — яка шкіра: звичайна, страус чи дорога. Потрібно лише для постачальників, у яких увімкнено «Залежно від шкіри і ціни»: панель шукає ці слова в тексті поста і за типом бере націнку.
+
+Натисніть на шкіру — перенесеться в наступний тип. Слова, яких тут немає, панель не знає: такий товар отримає націнку «Шкіра не вказана», а якщо її в постачальника не задано — чекатиме з таким підписом." aria-label="Що це: Шкіри"><i class="ti ti-info-circle"></i></button></span><span class="acc-sum"><span id="sum-leathers-m" class="sum-text">Звичайна: 24 · Страус: 2 · Дорога: 12</span></span></span>
+      <i class="ti ti-chevron-down acc-chev"></i>
+    </summary>
+    <div class="acc-body">
+    <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+      <p class="text-secondary mb-0">За ними рахується націнка «залежно від шкіри і ціни». Натисніть на шкіру, щоб перенести.</p>
+      <span class="save-state" id="save-leathers" aria-live="polite"></span>
+    </div>
+    <div class="lth-grid" id="lth" data-leathers='{"exotic": ["Porosus", "Niloticus", "Croco", "Crocodile", "Croc", "Alligator", "Mississippiensis", "Lizard", "Ombre", "Varanus", "Salvator", "Himalaya"], "ostrich": ["Ostrich", "Autruche"], "regular": ["Togo", "Epsom", "Swift", "Box", "Ch\u00e8vre", "Chevre Mysore", "Barenia", "Clemence", "Madame", "Evercolor", "Evergrain", "Taurillon", "Fjord", "Novillo", "Vache Hunter", "Butler", "Tadelakt", "Sombrero", "Ardennes", "Doblis", "Volupto", "Monsieur", "Jonathan", "Victoria"]}' data-names='{"exotic": "\u0434\u043e\u0440\u043e\u0433\u0430 \u0448\u043a\u0456\u0440\u0430", "ostrich": "\u0441\u0442\u0440\u0430\u0443\u0441", "regular": "\u0437\u0432\u0438\u0447\u0430\u0439\u043d\u0430 \u0448\u043a\u0456\u0440\u0430"}'></div>
+    <div class="form-hint mt-2">🐊 у тексті постачальника — завжди дорога.</div>
+  </div>
+  </details>
+</section>
+
+
+  
+<section class="srow" id="s-login">
+  <div class="srow-head">
+    <div class="srow-title"><i class="ti ti-lock"></i>Вхід у панель</div>
+    <div class="srow-sum"><span id="sum-login-d" class="sum-text"></span></div>
+  </div>
+  <details class="acc srow-card">
+    <summary>
+      <span class="acc-ic"><i class="ti ti-lock"></i></span>
+      <span class="acc-text"><span class="acc-title">Вхід у панель</span><span class="acc-sum"><span id="sum-login-m" class="sum-text"></span></span></span>
+      <i class="ti ti-chevron-down acc-chev"></i>
+    </summary>
+    <div class="acc-body">
+    
+<div id="password-card">
+  <details >
+    <summary class="pw-summary"><span class="btn"><i class="ti ti-lock me-1"></i>Змінити пароль</span></summary>
+    <form hx-post="/settings/password" hx-target="#password-card" hx-swap="outerHTML" hx-disabled-elt="find button">
+      
+      
+      <input type="text" name="username" value="" autocomplete="username" hidden>
+      <label class="form-label" for="pw-current">Поточний пароль</label>
+      <input id="pw-current" name="current" type="password" class="form-control mb-3" autocomplete="current-password" required>
+      <div class="row g-3 mb-3">
+        <div class="col-sm-6">
+          <label class="form-label" for="pw-new">Новий пароль <span class="text-secondary fw-normal">— від 8 символів</span></label>
+          <input id="pw-new" name="new" type="password" class="form-control" autocomplete="new-password" minlength="8" required>
+        </div>
+        <div class="col-sm-6">
+          <label class="form-label" for="pw-repeat">Новий пароль ще раз</label>
+          <input id="pw-repeat" name="repeat" type="password" class="form-control" autocomplete="new-password" minlength="8" required>
+        </div>
+      </div>
+      <button class="btn btn-primary" type="submit"><i class="ti ti-check me-1"></i>Зберегти новий пароль</button>
+    </form>
+  </details>
+  
+</div>
+  </div>
+  </details>
+</section>
+
+
+</div>
+
+<script>
+  // «Шкіри»: три колонки, нажать — перенести в следующий тип, × — убрать, добавить — Enter; сохраняем сразу
+  (function () {
+    const box = document.getElementById('lth');
+    if (!box) return;
+    const names = JSON.parse(box.dataset.names), ORDER = ['regular', 'ostrich', 'exotic'];
+    const COLOR = { regular: '#9aa5b1', ostrich: '#d4a373', exotic: '#2f7d5c' };
+    let data = JSON.parse(box.dataset.leathers);
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    function draw() {
+      box.innerHTML = ORDER.map(k => `<div class="lth-col"><div class="tier-head"><span class="tier-dot" style="background:${COLOR[k]}"></span>${names[k].charAt(0).toUpperCase() + names[k].slice(1)}</div>
+        <div class="lth-chips">${data[k].map(w => `<span class="lth-chip"><button type="button" class="lth-move" data-k="${k}" data-w="${esc(w)}" title="Перенести">${esc(w)}</button><button type="button" class="lth-x" data-k="${k}" data-w="${esc(w)}" aria-label="Прибрати ${esc(w)}"><i class="ti ti-x"></i></button></span>`).join('')}
+        <input class="lth-add" data-k="${k}" placeholder="+ шкіра" aria-label="Додати шкіру: ${names[k]}"></div></div>`).join('');
+    }
+    // через htmx: в ответе сводки разделов (hx-swap-oob) — они встают на свои места, а не внутрь «Збережено»
+    function save() {
+      htmx.ajax('POST', '/settings/leathers', { target: '#save-leathers', swap: 'innerHTML',
+                                                values: { leathers: JSON.stringify(data) } });
+    }
+    box.addEventListener('click', e => {
+      const mv = e.target.closest('.lth-move'), x = e.target.closest('.lth-x');
+      if (!mv && !x) return;
+      const b = mv || x, k = b.dataset.k, w = b.dataset.w;
+      data[k] = data[k].filter(v => v !== w);
+      if (mv) data[ORDER[(ORDER.indexOf(k) + 1) % ORDER.length]].push(w);
+      draw(); save();
+    });
+    box.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || !e.target.classList.contains('lth-add')) return;
+      e.preventDefault();
+      const w = e.target.value.trim(), k = e.target.dataset.k;
+      if (!w) return;
+      for (const c of ORDER) data[c] = data[c].filter(v => v.toLowerCase() !== w.toLowerCase());
+      data[k].push(w);
+      draw(); save();
+      box.querySelector(`.lth-add[data-k="${k}"]`).focus();
+    });
+    draw();
+  })();
+
+  // «Назви в каналі»: строки «пише → у каналі»; ×; Enter в пустой строке — добавить; пример пересчитывается сразу
+  (function () {
+    const box = document.getElementById('rn');
+    if (!box) return;
+    const ex = document.getElementById('rn-ex');
+    const posts = ex ? JSON.parse(ex.dataset.posts) : [];
+    let data = JSON.parse(box.dataset.renames);
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    // Как caption.rename: пробел между частями не важен, регистр тоже; длинные — первыми
+    const reOf = src => {
+      const body = src.trim().split(/\s+/).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*');
+      return /[\p{L}\p{N}]/u.test(src) ? new RegExp('(?<![\\p{L}\\p{N}_])' + body + '(?![\\p{L}\\p{N}_])', 'giu') : new RegExp(body, 'gu');
+    };
+    const apply = (t, mark) => [...data].filter(p => p[0].trim() && p[1].trim()).sort((a, b) => b[0].length - a[0].length)
+      .reduce((s, [a, b]) => s.replace(reOf(a), mark ? '\u0001' + b + '\u0002' : b), t);
+    function drawExamples() {
+      if (!ex) return;
+      ex.querySelectorAll('.rn-ex-row').forEach(r => r.remove());
+      posts.forEach(({ who, title }) => {
+        const now = esc(apply(title, true)).replace(/\u0001/g, '<mark>').replace(/\u0002/g, '</mark>');
+        const same = apply(title, false) === title;
+        ex.insertAdjacentHTML('beforeend', `<div class="rn-ex-row"><div class="who">${esc(who)}</div>` +
+          (same ? `<div class="now">${esc(title)}</div><div class="who">без змін</div>`
+                : `<div class="was">${esc(title)}</div><div class="now">→ ${now}</div>`) + '</div>');
+      });
+    }
+    function row(a, b, i) {
+      const last = i < 0;
+      return `<div class="rn-row"><input class="form-control" data-i="${i}" data-f="0" value="${esc(a)}" placeholder="${last ? 'Birkin 30' : ''}" aria-label="Постачальник пише">
+        <span class="rn-arrow">→</span><input class="form-control to" data-i="${i}" data-f="1" value="${esc(b)}" placeholder="${last ? 'B30' : ''}" aria-label="У вашому каналі">
+        ${last ? '<span></span>' : `<button type="button" class="rn-x" data-del="${i}" aria-label="Прибрати"><i class="ti ti-x"></i></button>`}</div>`;
+    }
+    // Убрать поле с фокусом — браузер тут же шлёт на нём change; этот change не должен запускать перерисовку заново
+    let drawing = false;
+    function draw() {
+      drawing = true;
+      box.querySelectorAll('.rn-row').forEach(r => r.remove());
+      drawing = false;
+      box.insertAdjacentHTML('beforeend', data.map((p, i) => row(p[0], p[1], i)).join('') + row('', '', -1));
+      drawExamples();
+    }
+    function save() {
+      htmx.ajax('POST', '/settings/renames', { target: '#save-renames', swap: 'innerHTML', values: { renames: JSON.stringify(data) } });
+    }
+    box.addEventListener('input', e => {   // пример — сразу, пока пишет
+      const d = e.target.dataset;
+      if (d.i === undefined || +d.i < 0) return;
+      data[+d.i][+d.f] = e.target.value;
+      drawExamples();
+    });
+    box.addEventListener('change', e => {
+      const d = e.target.dataset;
+      if (drawing || d.i === undefined) return;
+      if (+d.i >= 0) { data[+d.i][+d.f] = e.target.value.trim(); if (data[+d.i][0] && data[+d.i][1]) save(); return; }
+      const r = e.target.closest('.rn-row'), a = r.querySelector('[data-f="0"]').value.trim(), b = r.querySelector('[data-f="1"]').value.trim();
+      if (!a || !b) return;
+      // Enter даёт два change (наш и браузерный) — второй не должен добавить строку ещё раз
+      const same = data.find(p => p[0].toLowerCase() === a.toLowerCase());
+      if (same) same[1] = b; else data.push([a, b]);
+      draw(); save(); box.querySelector('.rn-row:last-child input').focus();
+    });
+    box.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset.i !== undefined) { e.preventDefault(); e.target.dispatchEvent(new Event('change', { bubbles: true })); } });
+    box.addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (b) { data.splice(+b.dataset.del, 1); draw(); save(); } });
+    draw();
+  })();
+
+  (function () {
+    // Компьютер: разделы раскрыты (название и сводка — слева). Телефон: свёрнуты в строки со сводкой.
+    const desktop = matchMedia('(min-width: 992px)');
+    const sync = () => { if (desktop.matches) document.querySelectorAll('details.srow-card').forEach(d => d.open = true); };
+    sync(); desktop.addEventListener('change', sync);
+    // Ссылка вида /settings#s-alerts — раскрыть этот раздел и на телефоне
+    const openHash = () => {
+      const d = location.hash.startsWith('#s-') && document.querySelector(location.hash + ' details.srow-card');
+      if (d) d.open = true;
+    };
+    openHash(); addEventListener('hashchange', openHash);
+    // «Ваші канали»: нажали на строку канала — раскрыть его настройки (открыт один за раз).
+    // Переключатель и кнопки в строке работают сами по себе — строку не раскрывают
+    window.chToggle = (e, row) => {
+      if (e.target.closest('.form-switch, button, a, input')) return;
+      const ch = row.parentElement, open = ch.classList.contains('open');
+      ch.closest('.ch-list').querySelectorAll('.ch.open').forEach(x => x.classList.remove('open'));
+      if (!open) ch.classList.add('open');
+    };
+    // «Додати канал» — показать поле для ссылки
+    window.chAdd = () => {
+      const box = document.getElementById('ch-add');
+      box.hidden = !box.hidden;
+      if (!box.hidden) box.querySelector('input').focus();
+    };
+    // − / + у «Постів на годину»: меняем число и сохраняем, как при ручном вводе
+    document.querySelectorAll('[data-step]').forEach(btn => btn.addEventListener('click', () => {
+      const input = document.getElementById(btn.dataset.for || 'posts_per_hour');
+      const v = Math.min(Math.max((parseInt(input.value, 10) || 0) + Number(btn.dataset.step), +input.min), +input.max);
+      if (String(v) !== input.value) { input.value = v; input.dispatchEvent(new Event('change', {bubbles: true})); }
+    }));
+  })();
+</script>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="toast" class="app-toast" role="status" aria-live="polite" hidden></div>
+
+<div id="dialog-slot"></div>
+
+<dialog class="hint-dialog" id="hint-dialog" aria-labelledby="hint-title">
+  <div class="hint-head"><h3 class="hint-title" id="hint-title"></h3>
+    <button type="button" class="hint-close" aria-label="Закрити" onclick="this.closest('dialog').close()"><i class="ti ti-x"></i></button></div>
+  <div class="hint-body" id="hint-body"></div>
+</dialog>
+<script>
+  (function () {
+    const toast = document.getElementById('toast');
+    let timer;
+    function show(text) {
+      toast.textContent = text;
+      toast.hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => { toast.hidden = true; }, 6000);
+    }
+    document.body.addEventListener('panel:toast', e => show(e.detail));   // сообщения из скриптов страниц (queue.js)
+    document.body.addEventListener('click', (e) => {
+      const b = e.target.closest('.hint-btn');
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      const d = document.getElementById('hint-dialog');
+      d.querySelector('#hint-title').textContent = b.dataset.title;
+      d.querySelector('#hint-body').textContent = b.dataset.hint;   // textContent — \n сохраняется через CSS pre-line
+      d.showModal();
+      d.addEventListener('click', ev => { if (ev.target === d) d.close(); }, { once: true });
+    });
+    document.body.addEventListener('htmx:afterSwap', (e) => {
+      if (e.detail.target.id !== 'dialog-slot') return;
+      const d = e.detail.target.querySelector('dialog');
+      if (d && !d.open) d.showModal();
+    });
+    // «Детальніше» на компьютере раскрывается поверх карточек ниже, ряд не растёт (03.11.2026):
+    // карточке ставим отступ снизу «минус на сколько выросла». Телефон (один столбик) — как было.
+    const wide = matchMedia('(min-width: 576px)');   // от 2 карточек в ряд (row-cols-sm-2)
+    const grown = new ResizeObserver(() => lift());   // текст правят — карточка растёт
+    function lift() {
+      document.querySelectorAll('.row-cards > .col').forEach(col => {
+        const d = col.querySelector('.card-details');
+        const extra = d && d.open && wide.matches ? d.offsetHeight - d.querySelector('summary').offsetHeight : 0;
+        col.style.marginBottom = extra ? `-${extra}px` : '';
+        col.classList.toggle('is-lifted', extra > 0);
+        if (d && d.open) grown.observe(d);
+      });
+    }
+    document.addEventListener('toggle', e => { if (e.target.matches?.('.card-details')) lift(); }, true);
+    document.body.addEventListener('htmx:afterSettle', lift);   // карточку заменили ответом сервера
+    wide.addEventListener('change', lift);
+    lift();
+    document.body.addEventListener('htmx:sendError', () =>
+      show('Немає зв\'язку — не відправлено. Спробуйте ще раз.'));
+    document.body.addEventListener('htmx:responseError', (e) => {
+      const xhr = e.detail.xhr;
+      if (xhr.status === 401) return;  // вход истёк — панель сама переведёт на логин
+      let text = 'Не вдалося. Спробуйте ще раз.';
+      try { const d = JSON.parse(xhr.responseText).detail; if (typeof d === 'string') text = d; } catch (_) {}
+      show(text);
+    });
+  })();
+</script>
+</body>
+</html>

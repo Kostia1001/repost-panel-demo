@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <script src="demo-map.js"></script>
+  <script src="demo.js"></script>
+  <link rel="stylesheet" href="demo.css">
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <link rel="manifest" href="static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="static/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="static/icons/icon-192.png">
+  <meta name="theme-color" content="#43040A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Панель">
+  <title>Статистика</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.5.1/dist/css/tabler.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.48.0/dist/tabler-icons.min.css">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
+  <link rel="stylesheet" href="static/panel.css?v=1797242317">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.5.1/dist/js/tabler.min.js" defer></script>
+  <script type="module" src="static/photo-zoom.js?v=1797242317"></script>
+  <script src="static/post-look.js?v=1797242317" defer></script>
+</head>
+<body>
+<div class="page">
+  <header class="navbar navbar-expand-md d-print-none">
+    <div class="container-xl">
+      <a href="index.html" class="navbar-brand navbar-brand-autodark pe-0 pe-md-3">
+        
+        <img src="static/brand/mark-96.png" class="brand-logo" width="32" height="32" alt="Оксамит">
+      </a>
+      <div class="navbar-nav flex-row order-md-last align-items-center gap-2">
+        
+<a href="whatsapp.html" id="wa-nav" 
+   class="btn tap-44 btn-ghost-success"
+   title="WhatsApp: Працює">
+  <span class="status-dot status-green me-2"></span>
+  <span class="d-none d-sm-inline">WhatsApp</span>
+</a>
+        <form method="post" action="/logout" class="m-0">
+          <button class="btn btn-ghost-secondary tap-44" title="Вийти" aria-label="Вийти"><i class="ti ti-logout"></i></button>
+        </form>
+      </div>
+      <div class="collapse navbar-collapse" id="nav">
+        
+        
+        <ul class="navbar-nav">
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="index.html">
+              <span class="nav-link-icon"><i class="ti ti-inbox"></i></span>
+              <span class="nav-link-title">Нові товари</span>
+            </a>
+          </li>
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="channels.html">
+              <span class="nav-link-icon"><i class="ti ti-building-store"></i></span>
+              <span class="nav-link-title">Постачальники</span>
+            </a>
+          </li>
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="history.html">
+              <span class="nav-link-icon"><i class="ti ti-history"></i></span>
+              <span class="nav-link-title">Історія</span>
+            </a>
+          </li>
+          
+          <li class="nav-item active">
+            <a class="nav-link" href="stats.html">
+              <span class="nav-link-icon"><i class="ti ti-chart-bar"></i></span>
+              <span class="nav-link-title">Статистика</span>
+            </a>
+          </li>
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="settings.html">
+              <span class="nav-link-icon"><i class="ti ti-settings"></i></span>
+              <span class="nav-link-title">Налаштування</span>
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+  </header>
+  
+  <nav class="tabbar d-print-none" aria-label="Розділи">
+    
+    <a href="index.html" class=""
+       ><i class="ti ti-inbox"></i>Нові товари</a>
+    
+    <a href="channels.html" class=""
+       ><i class="ti ti-building-store"></i>Постачальники</a>
+    
+    <a href="history.html" class=""
+       ><i class="ti ti-history"></i>Історія</a>
+    
+    <a href="stats.html" class="on"
+       aria-current="page"><i class="ti ti-chart-bar"></i>Статистика</a>
+    
+    <a href="settings.html" class=""
+       ><i class="ti ti-settings"></i>Налаштування</a>
+    
+  </nav>
+
+  <div class="page-wrapper">
+    
+    
+    
+    
+    
+    
+
+    <div class="page-header d-print-none">
+      <div class="container-xl">
+        <div class="row g-2 align-items-center">
+          <div class="col">
+            <h2 class="page-title">Статистика</h2>
+            
+          </div>
+          <div class="col-auto ms-auto"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="container-xl">
+        
+
+<div id="stats-page" hx-boost="true" hx-target="#stats-page" hx-select="#stats-page" hx-swap="outerHTML show:none">
+
+  
+  <div class="stats-bar mb-3">
+    <div class="scale" role="tablist" aria-label="Період">
+      
+      <a role="tab" href="stats-40b8d7f5.html" class=""
+         >День</a>
+      
+      <a role="tab" href="stats-1be25b2c.html" class="on"
+         aria-selected="true">Тиждень</a>
+      
+      <a role="tab" href="stats-53f83f48.html" class=""
+         >Місяць</a>
+      
+    </div>
+    <div class="stepper">
+      
+      
+      <a class="step" href="stats-e22c834c.html" aria-label="Назад"><i class="ti ti-chevron-left"></i></a>
+      
+      <div class="step-label"><strong>21–27 грудня</strong><span>триває</span></div>
+      <span class="step" aria-disabled="true"><i class="ti ti-chevron-right"></i></span>
+    </div>
+    <details class="own-range" >
+      <summary>Свій період</summary>
+      <form action="/stats" method="get" class="own-range-form">
+        
+        <input type="date" name="date_from" class="form-control" aria-label="З" value="2026-12-21"
+               onchange="this.form.requestSubmit()">
+        <span>—</span>
+        <input type="date" name="date_to" class="form-control" aria-label="По" value="2026-12-21"
+               onchange="this.form.requestSubmit()">
+      </form>
+    </details>
+    <form action="/stats" method="get" class="bar-right">
+      <input type="hidden" name="scale" value="week"><input type="hidden" name="d" value="2026-12-21">
+      <select name="channel" class="form-select" aria-label="Постачальник" onchange="this.form.requestSubmit()">
+        <option value="">Усі постачальники</option>
+        <option value="4" >Dubai Bag Club</option><option value="2" >HK Luxury House</option><option value="3" >Milano Pre-Loved</option><option value="1" >Paris Vintage Bags</option><option value="5" >Tokyo Resale Room</option>
+      </select>
+      <a class="btn" href="/stats/export.xlsx?scale=week&amp;d=2026-12-21" hx-boost="false" download><i class="ti ti-file-spreadsheet me-1"></i>Excel</a>
+    </form>
+  </div>
+
+  
+  <div class="card mb-3">
+    <div class="card-body flow-card">
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-label">Прийшло</div>
+          <div class="flow-value">13</div>
+          
+<div class="flow-was"><span class="">▲ 1200 %</span> · було 1
+</div>
+        </div>
+        <i class="ti ti-chevron-right flow-arrow" aria-hidden="true"></i>
+        <div class="flow-step">
+          <div class="flow-label">Опубліковано</div>
+          <div class="flow-value">0</div>
+          <div class="flow-sub">на <strong>0 €</strong></div>
+          
+<div class="flow-was"><span class="down">▼ 100 %</span> · було 1
+</div>
+        </div>
+        <i class="ti ti-chevron-right flow-arrow" aria-hidden="true"></i>
+        <div class="flow-step flow-hero">
+          <div class="flow-label">Ваша націнка</div>
+          
+          <div class="flow-value is-empty">—</div>
+          <div class="flow-sub" aria-hidden="true">&nbsp;</div>
+          
+          
+<div class="flow-was"><span class="down">▼ 100 %</span> · було 1 500 €
+</div>
+        </div>
+      </div>
+      <div class="flow-meta">
+        <span>Пропущено <strong>0</strong></span>
+        
+        
+        <span>Взяли <strong>—</strong> з розібраних</span>
+        <span>До публікації зазвичай <strong>—</strong></span>
+        <a href="index.html" hx-boost="false">Чекають рішення: <strong>10</strong></a>
+        
+        <span class="flow-compare">«було» — 14 грудня</span>
+        
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-8">
+      <div class="card h-100">
+        <div class="card-header">
+          <h3 class="card-title">По днях</h3>
+          <div class="ms-auto chart-key small">
+            <span><span class="sw sw-in"></span>прийшло</span><span><span class="sw sw-out"></span>опубліковано</span>
+          </div>
+        </div>
+        <div class="card-body">
+          
+          <div class="cols cols-few">
+            
+            <div class="col-day today"
+                 title="Пн, 21 грудня · прийшло 13 · опубліковано 0">
+              <div class="col-track">
+                
+                <div class="col-in" style="height: 100.0%"></div>
+                <div class="col-out" style="height: 0.0%"></div>
+                
+              </div>
+              <div class="col-lbl">Пн 21</div>
+              <div class="col-nums"><b>0</b> з 13</div>
+            </div>
+            
+            <div class="col-day future"
+                 title="Вт, 22 грудня">
+              <div class="col-track">
+                
+              </div>
+              <div class="col-lbl">Вт 22</div>
+              <div class="col-nums">&nbsp;</div>
+            </div>
+            
+            <div class="col-day future"
+                 title="Ср, 23 грудня">
+              <div class="col-track">
+                
+              </div>
+              <div class="col-lbl">Ср 23</div>
+              <div class="col-nums">&nbsp;</div>
+            </div>
+            
+            <div class="col-day future"
+                 title="Чт, 24 грудня">
+              <div class="col-track">
+                
+              </div>
+              <div class="col-lbl">Чт 24</div>
+              <div class="col-nums">&nbsp;</div>
+            </div>
+            
+            <div class="col-day future"
+                 title="Пт, 25 грудня">
+              <div class="col-track">
+                
+              </div>
+              <div class="col-lbl">Пт 25</div>
+              <div class="col-nums">&nbsp;</div>
+            </div>
+            
+            <div class="col-day future"
+                 title="Сб, 26 грудня">
+              <div class="col-track">
+                
+              </div>
+              <div class="col-lbl">Сб 26</div>
+              <div class="col-nums">&nbsp;</div>
+            </div>
+            
+            <div class="col-day future sun"
+                 title="Нд, 27 грудня">
+              <div class="col-track">
+                
+              </div>
+              <div class="col-lbl">Нд 27</div>
+              <div class="col-nums">&nbsp;</div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="col-lg-4">
+      <div class="card h-100">
+        <div class="card-header"><h3 class="card-title">Коли приходять товари</h3></div>
+        <div class="card-body d-flex flex-column">
+          <div class="peak-text">Найбільше — <strong>10:00–13:00</strong></div>
+          
+          <div class="hours flex-fill">
+            
+            <div class="hour" title="00:00 · 0">
+              <div style="height: 0.0%"></div>
+            </div>
+            
+            <div class="hour" title="01:00 · 0">
+              <div style="height: 0.0%"></div>
+            </div>
+            
+            <div class="hour" title="02:00 · 0">
+              <div style="height: 0.0%"></div>
+            </div>
+            
+            <div class="hour" title="03:00 · 0">
+              <div style="height: 0.0%"></div>
+            </div>
+            
+            <div class="hour" title="04:00 · 1">
+              <div style="height: 50.0%"></div>
+            </div>
+            
+            <div class="hour" title="05:00 · 1">
+              <div style="height: 50.0%"></div>
+            </div>
+            
+            <div class="hour" title="06:00 · 1">
+              <div style="height: 50.0%"></div>
+            </div>
+            
+            <div class="hour" title="07:00 · 1">
+              <div style="height: 50.0%"></div>
+            </div>
+            
+            <div class="hour" title="08:00 · 1">
+              <div style="height: 50.0%"></div>
+            </div>
+            
+            <div class="hour" title="09:00 · 1">
+              <div style="height: 50.0%"></div>
+            </div>
+            
+            <div class="hour peak" title="10:00 · 2">
+              <div style="height: 100.0%"></div>
+            </div>
+            
+            <div class="hour peak" title="11:00 · 2">
+              <div style="height: 100.0%"></div>
+            </div>
+            
+            <div class="hour peak" title="12:00 · 2">
+              <div style="height: 100.0%"></div>
+            </div>
+            
+            <div class="hour" title="13:00 · 1">
+              <div style="height: 50.0%"></div>
+            </div>
+            
+            <div class="hour" title="14:00 · 0">
+              <div style="height: 0.0%"></div>
+            </div>
+            
+            <div class="hour" title="15:00 · 0">
+              <div style="height: 0.0%"></div>
+            </div>
+            
+            <div class="hour" title="16:00 · 0">
+              <div style="height: 0.0%"></div>
+            </div>
+            
+            <div class="hour" title="17:00 · 0">
+              <div style="height: 0.0%"></div>
+            </div>
+            
+            <div class="hour" title="18:00 · 0">
+              <div style="height: 0.0%"></div>
+            </div>
+            
+            <div class="hour" title="19:00 · 0">
+              <div style="height: 0.0%"></div>
+            </div>
+            
+            <div class="hour" title="20:00 · 0">
+              <div style="height: 0.0%"></div>
+            </div>
+            
+            <div class="hour" title="21:00 · 0">
+              <div style="height: 0.0%"></div>
+            </div>
+            
+            <div class="hour" title="22:00 · 0">
+              <div style="height: 0.0%"></div>
+            </div>
+            
+            <div class="hour" title="23:00 · 0">
+              <div style="height: 0.0%"></div>
+            </div>
+            
+          </div>
+          <div class="hour-lbl"><span>0</span><span></span><span></span><span></span><span></span><span></span><span>6</span><span></span><span></span><span></span><span></span><span></span><span>12</span><span></span><span></span><span></span><span></span><span></span><span>18</span><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+
+  
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title">Постачальники</h3>
+      <div class="ms-auto chart-key small">
+        <span><span class="sw sw-out"></span>опубліковано</span><span><span class="sw sw-skip"></span>пропущено</span>
+      </div>
+    </div>
+    
+    <div class="table-responsive d-none d-md-block">
+      <table class="table table-vcenter card-table">
+        <thead><tr>
+          <th>Постачальник</th><th>Ваші рішення</th><th class="text-end">Взяли</th>
+          <th class="text-end">На суму</th><th class="text-end">Націнка</th>
+        </tr></thead>
+        <tbody>
+          
+          <tr>
+            <td><div class="fw-medium">HK Luxury House</div><div class="small text-secondary">прийшло 4</div></td>
+            <td class="decision-cell"><div class="decision" title="ще нічого не опубліковано й не пропущено"><div class="d-skip" style="flex: 1"></div></div></td>
+            <td class="text-end tnum">—</td>
+            <td class="text-end tnum text-nowrap">—</td>
+            <td class="text-end tnum text-nowrap">
+              —
+            </td>
+          </tr>
+          
+          <tr>
+            <td><div class="fw-medium">Milano Pre-Loved</div><div class="small text-secondary">прийшло 4</div></td>
+            <td class="decision-cell"><div class="decision" title="ще нічого не опубліковано й не пропущено"><div class="d-skip" style="flex: 1"></div></div></td>
+            <td class="text-end tnum">—</td>
+            <td class="text-end tnum text-nowrap">—</td>
+            <td class="text-end tnum text-nowrap">
+              —
+            </td>
+          </tr>
+          
+          <tr>
+            <td><div class="fw-medium">Paris Vintage Bags</div><div class="small text-secondary">прийшло 3</div></td>
+            <td class="decision-cell"><div class="decision" title="ще нічого не опубліковано й не пропущено"><div class="d-skip" style="flex: 1"></div></div></td>
+            <td class="text-end tnum">—</td>
+            <td class="text-end tnum text-nowrap">—</td>
+            <td class="text-end tnum text-nowrap">
+              —
+            </td>
+          </tr>
+          
+          <tr>
+            <td><div class="fw-medium">Dubai Bag Club</div><div class="small text-secondary">прийшло 2</div></td>
+            <td class="decision-cell"><div class="decision" title="ще нічого не опубліковано й не пропущено"><div class="d-skip" style="flex: 1"></div></div></td>
+            <td class="text-end tnum">—</td>
+            <td class="text-end tnum text-nowrap">—</td>
+            <td class="text-end tnum text-nowrap">
+              —
+            </td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+    <div class="list-group list-group-flush d-md-none">
+      
+      <div class="list-group-item">
+        <div class="d-flex justify-content-between align-items-baseline gap-3">
+          <div class="fw-medium text-truncate">HK Luxury House</div>
+          <div class="fw-bold tnum text-nowrap">—</div>
+        </div>
+        <div class="d-flex justify-content-between gap-2 small text-secondary mb-2">
+          <span>прийшло 4</span>
+          
+        </div>
+        <div class="decision" title="ще нічого не опубліковано й не пропущено"><div class="d-skip" style="flex: 1"></div></div>
+      </div>
+      
+      <div class="list-group-item">
+        <div class="d-flex justify-content-between align-items-baseline gap-3">
+          <div class="fw-medium text-truncate">Milano Pre-Loved</div>
+          <div class="fw-bold tnum text-nowrap">—</div>
+        </div>
+        <div class="d-flex justify-content-between gap-2 small text-secondary mb-2">
+          <span>прийшло 4</span>
+          
+        </div>
+        <div class="decision" title="ще нічого не опубліковано й не пропущено"><div class="d-skip" style="flex: 1"></div></div>
+      </div>
+      
+      <div class="list-group-item">
+        <div class="d-flex justify-content-between align-items-baseline gap-3">
+          <div class="fw-medium text-truncate">Paris Vintage Bags</div>
+          <div class="fw-bold tnum text-nowrap">—</div>
+        </div>
+        <div class="d-flex justify-content-between gap-2 small text-secondary mb-2">
+          <span>прийшло 3</span>
+          
+        </div>
+        <div class="decision" title="ще нічого не опубліковано й не пропущено"><div class="d-skip" style="flex: 1"></div></div>
+      </div>
+      
+      <div class="list-group-item">
+        <div class="d-flex justify-content-between align-items-baseline gap-3">
+          <div class="fw-medium text-truncate">Dubai Bag Club</div>
+          <div class="fw-bold tnum text-nowrap">—</div>
+        </div>
+        <div class="d-flex justify-content-between gap-2 small text-secondary mb-2">
+          <span>прийшло 2</span>
+          
+        </div>
+        <div class="decision" title="ще нічого не опубліковано й не пропущено"><div class="d-skip" style="flex: 1"></div></div>
+      </div>
+      
+    </div>
+  </div>
+  
+
+</div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="toast" class="app-toast" role="status" aria-live="polite" hidden></div>
+
+<div id="dialog-slot"></div>
+
+<dialog class="hint-dialog" id="hint-dialog" aria-labelledby="hint-title">
+  <div class="hint-head"><h3 class="hint-title" id="hint-title"></h3>
+    <button type="button" class="hint-close" aria-label="Закрити" onclick="this.closest('dialog').close()"><i class="ti ti-x"></i></button></div>
+  <div class="hint-body" id="hint-body"></div>
+</dialog>
+<script>
+  (function () {
+    const toast = document.getElementById('toast');
+    let timer;
+    function show(text) {
+      toast.textContent = text;
+      toast.hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => { toast.hidden = true; }, 6000);
+    }
+    document.body.addEventListener('panel:toast', e => show(e.detail));   // сообщения из скриптов страниц (queue.js)
+    document.body.addEventListener('click', (e) => {
+      const b = e.target.closest('.hint-btn');
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      const d = document.getElementById('hint-dialog');
+      d.querySelector('#hint-title').textContent = b.dataset.title;
+      d.querySelector('#hint-body').textContent = b.dataset.hint;   // textContent — \n сохраняется через CSS pre-line
+      d.showModal();
+      d.addEventListener('click', ev => { if (ev.target === d) d.close(); }, { once: true });
+    });
+    document.body.addEventListener('htmx:afterSwap', (e) => {
+      if (e.detail.target.id !== 'dialog-slot') return;
+      const d = e.detail.target.querySelector('dialog');
+      if (d && !d.open) d.showModal();
+    });
+    // «Детальніше» на компьютере раскрывается поверх карточек ниже, ряд не растёт (03.11.2026):
+    // карточке ставим отступ снизу «минус на сколько выросла». Телефон (один столбик) — как было.
+    const wide = matchMedia('(min-width: 576px)');   // от 2 карточек в ряд (row-cols-sm-2)
+    const grown = new ResizeObserver(() => lift());   // текст правят — карточка растёт
+    function lift() {
+      document.querySelectorAll('.row-cards > .col').forEach(col => {
+        const d = col.querySelector('.card-details');
+        const extra = d && d.open && wide.matches ? d.offsetHeight - d.querySelector('summary').offsetHeight : 0;
+        col.style.marginBottom = extra ? `-${extra}px` : '';
+        col.classList.toggle('is-lifted', extra > 0);
+        if (d && d.open) grown.observe(d);
+      });
+    }
+    document.addEventListener('toggle', e => { if (e.target.matches?.('.card-details')) lift(); }, true);
+    document.body.addEventListener('htmx:afterSettle', lift);   // карточку заменили ответом сервера
+    wide.addEventListener('change', lift);
+    lift();
+    document.body.addEventListener('htmx:sendError', () =>
+      show('Немає зв\'язку — не відправлено. Спробуйте ще раз.'));
+    document.body.addEventListener('htmx:responseError', (e) => {
+      const xhr = e.detail.xhr;
+      if (xhr.status === 401) return;  // вход истёк — панель сама переведёт на логин
+      let text = 'Не вдалося. Спробуйте ще раз.';
+      try { const d = JSON.parse(xhr.responseText).detail; if (typeof d === 'string') text = d; } catch (_) {}
+      show(text);
+    });
+  })();
+</script>
+</body>
+</html>

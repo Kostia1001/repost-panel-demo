@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <script src="demo-map.js"></script>
+  <script src="demo.js"></script>
+  <link rel="stylesheet" href="demo.css">
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  
+  <link rel="manifest" href="static/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="static/icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="static/icons/icon-192.png">
+  <meta name="theme-color" content="#43040A">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Панель">
+  <title>Постачальники</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.5.1/dist/css/tabler.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.48.0/dist/tabler-icons.min.css">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
+  <link rel="stylesheet" href="static/panel.css?v=1797242317">
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.5.1/dist/js/tabler.min.js" defer></script>
+  <script type="module" src="static/photo-zoom.js?v=1797242317"></script>
+  <script src="static/post-look.js?v=1797242317" defer></script>
+</head>
+<body>
+<div class="page">
+  <header class="navbar navbar-expand-md d-print-none">
+    <div class="container-xl">
+      <a href="index.html" class="navbar-brand navbar-brand-autodark pe-0 pe-md-3">
+        
+        <img src="static/brand/mark-96.png" class="brand-logo" width="32" height="32" alt="Оксамит">
+      </a>
+      <div class="navbar-nav flex-row order-md-last align-items-center gap-2">
+        
+<a href="whatsapp.html" id="wa-nav" 
+   class="btn tap-44 btn-ghost-success"
+   title="WhatsApp: Працює">
+  <span class="status-dot status-green me-2"></span>
+  <span class="d-none d-sm-inline">WhatsApp</span>
+</a>
+        <form method="post" action="/logout" class="m-0">
+          <button class="btn btn-ghost-secondary tap-44" title="Вийти" aria-label="Вийти"><i class="ti ti-logout"></i></button>
+        </form>
+      </div>
+      <div class="collapse navbar-collapse" id="nav">
+        
+        
+        <ul class="navbar-nav">
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="index.html">
+              <span class="nav-link-icon"><i class="ti ti-inbox"></i></span>
+              <span class="nav-link-title">Нові товари</span>
+            </a>
+          </li>
+          
+          <li class="nav-item active">
+            <a class="nav-link" href="channels.html">
+              <span class="nav-link-icon"><i class="ti ti-building-store"></i></span>
+              <span class="nav-link-title">Постачальники</span>
+            </a>
+          </li>
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="history.html">
+              <span class="nav-link-icon"><i class="ti ti-history"></i></span>
+              <span class="nav-link-title">Історія</span>
+            </a>
+          </li>
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="stats.html">
+              <span class="nav-link-icon"><i class="ti ti-chart-bar"></i></span>
+              <span class="nav-link-title">Статистика</span>
+            </a>
+          </li>
+          
+          <li class="nav-item ">
+            <a class="nav-link" href="settings.html">
+              <span class="nav-link-icon"><i class="ti ti-settings"></i></span>
+              <span class="nav-link-title">Налаштування</span>
+            </a>
+          </li>
+          
+        </ul>
+      </div>
+    </div>
+  </header>
+  
+  <nav class="tabbar d-print-none" aria-label="Розділи">
+    
+    <a href="index.html" class=""
+       ><i class="ti ti-inbox"></i>Нові товари</a>
+    
+    <a href="channels.html" class="on"
+       aria-current="page"><i class="ti ti-building-store"></i>Постачальники</a>
+    
+    <a href="history.html" class=""
+       ><i class="ti ti-history"></i>Історія</a>
+    
+    <a href="stats.html" class=""
+       ><i class="ti ti-chart-bar"></i>Статистика</a>
+    
+    <a href="settings.html" class=""
+       ><i class="ti ti-settings"></i>Налаштування</a>
+    
+  </nav>
+
+  <div class="page-wrapper">
+    
+    
+    
+    
+    
+    
+
+    <div class="page-header d-print-none">
+      <div class="container-xl">
+        <div class="row g-2 align-items-center">
+          <div class="col">
+            <h2 class="page-title">Постачальники</h2>
+            
+          </div>
+          <div class="col-auto ms-auto"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <div class="container-xl">
+        
+
+
+
+
+
+
+<div class="card card-discovered mb-4">
+  <div class="card-header">
+    <h3 class="card-title"><i class="ti ti-sparkles me-2 text-primary"></i>Знайдено нових постачальників: 2</h3>
+  </div>
+  <div class="card-body pb-2">
+    <p class="text-secondary mb-3">Поки не додасте — їхні товари не приходять.</p>
+  </div>
+  <div class="list-group list-group-flush">
+    
+    <div class="list-group-item">
+      <div class="row align-items-center g-3">
+        <div class="col min-w-0">
+          <div class="fw-bold text-truncate">Bags Outlet Europe</div>
+          <div class="small text-secondary">
+            Канал
+             · прийшло постів: 14
+          </div>
+          <div class="small text-truncate-2 mt-1">«Birkin 25 Noir Togo GHW 14 900€»</div>
+        </div>
+        <div class="col-12 col-sm-auto d-flex gap-2">
+          <a href="channels-new-d3147066.html" class="btn btn-primary flex-fill">
+            <i class="ti ti-plus me-1"></i>Додати
+          </a>
+          <form method="post" action="/discovered/hide" class="m-0 flex-fill">
+            <input type="hidden" name="chat_id" value="120363000000000011@newsletter">
+            <button class="btn btn-ghost-secondary w-100" title="Більше не показувати">Це не постачальник</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+    <div class="list-group-item">
+      <div class="row align-items-center g-3">
+        <div class="col min-w-0">
+          <div class="fw-bold text-truncate">Lux Resale Chat</div>
+          <div class="small text-secondary">
+            Група / спільнота
+             · прийшло постів: 3
+          </div>
+          <div class="small text-truncate-2 mt-1">«Kelly 28 Etoupe — 12 300€, DM»</div>
+        </div>
+        <div class="col-12 col-sm-auto d-flex gap-2">
+          <a href="channels-new-9140c870.html" class="btn btn-primary flex-fill">
+            <i class="ti ti-plus me-1"></i>Додати
+          </a>
+          <form method="post" action="/discovered/hide" class="m-0 flex-fill">
+            <input type="hidden" name="chat_id" value="120363000000000012@g.us">
+            <button class="btn btn-ghost-secondary w-100" title="Більше не показувати">Це не постачальник</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+  </div>
+</div>
+
+
+<div class="add-supplier-hint mb-4">
+  <div class="d-flex flex-wrap align-items-center gap-3">
+    <i class="ti ti-device-mobile fs-1 text-secondary"></i>
+    <div class="flex-fill">
+      <div class="fw-bold">Як додати нового постачальника</div>
+      <div class="small text-secondary">
+        З телефону з новим номером приєднайтесь до групи чи каналу. Група з'явиться тут одразу, канал — після першого поста.
+      </div>
+    </div>
+    <form method="post" action="/channels/discover" class="m-0">
+      <button class="btn"><i class="ti ti-refresh me-1"></i>Оновити список</button>
+    </form>
+  </div>
+</div>
+
+
+<div class="row row-cards">
+  
+  
+  <div class="col-md-6 col-xl-4">
+    
+<div class="card channel-card h-100 " id="channel-4">
+  <div class="card-body">
+    <div class="d-flex align-items-start gap-3">
+      <div class="flex-fill min-w-0">
+        <h3 class="card-title mb-1 text-truncate">Dubai Bag Club</h3>
+        <div class="text-secondary small">
+          
+        </div>
+      </div>
+      <label class="form-check form-switch form-switch-lg m-0 tap-44 toggle-tap" id="toggle-4"
+       title="Поставити на паузу">
+  <input class="form-check-input" type="checkbox" checked
+         aria-label="Отримувати товари від Dubai Bag Club"
+         hx-post="/channels/4/toggle" hx-target="#channel-4" hx-swap="outerHTML">
+</label>
+    </div>
+    <div class="channel-rule mt-3">
+      <div class="small text-secondary">Ваша ціна</div>
+      <div class="fw-bold">+1 200 € до ціни · в €</div>
+      
+    </div>
+    <div class="d-flex flex-wrap gap-2 align-items-center mt-3 small text-secondary">
+      <span class="badge bg-secondary-lt">#dubai</span>
+      <span>товарів: 6</span>
+      
+      
+    </div>
+  </div>
+  <div class="card-footer">
+    <a href="channels-4-edit-c59a7eb7.html" class="btn w-100"><i class="ti ti-adjustments me-1"></i>Налаштувати</a>
+  </div>
+</div>
+  </div>
+  
+  
+  <div class="col-md-6 col-xl-4">
+    
+<div class="card channel-card h-100 " id="channel-2">
+  <div class="card-body">
+    <div class="d-flex align-items-start gap-3">
+      <div class="flex-fill min-w-0">
+        <h3 class="card-title mb-1 text-truncate">HK Luxury House</h3>
+        <div class="text-secondary small">
+          
+        </div>
+      </div>
+      <label class="form-check form-switch form-switch-lg m-0 tap-44 toggle-tap" id="toggle-2"
+       title="Поставити на паузу">
+  <input class="form-check-input" type="checkbox" checked
+         aria-label="Отримувати товари від HK Luxury House"
+         hx-post="/channels/2/toggle" hx-target="#channel-2" hx-swap="outerHTML">
+</label>
+    </div>
+    <div class="channel-rule mt-3">
+      <div class="small text-secondary">Ваша ціна</div>
+      <div class="fw-bold">+10 % до ціни · в €</div>
+      
+    </div>
+    <div class="d-flex flex-wrap gap-2 align-items-center mt-3 small text-secondary">
+      <span class="badge bg-secondary-lt">#hk</span>
+      <span>товарів: 8</span>
+      
+      
+    </div>
+  </div>
+  <div class="card-footer">
+    <a href="channels-2-edit-f402e64a.html" class="btn w-100"><i class="ti ti-adjustments me-1"></i>Налаштувати</a>
+  </div>
+</div>
+  </div>
+  
+  
+  <div class="col-md-6 col-xl-4">
+    
+<div class="card channel-card h-100 " id="channel-3">
+  <div class="card-body">
+    <div class="d-flex align-items-start gap-3">
+      <div class="flex-fill min-w-0">
+        <h3 class="card-title mb-1 text-truncate">Milano Pre-Loved</h3>
+        <div class="text-secondary small">
+          
+        </div>
+      </div>
+      <label class="form-check form-switch form-switch-lg m-0 tap-44 toggle-tap" id="toggle-3"
+       title="Поставити на паузу">
+  <input class="form-check-input" type="checkbox" checked
+         aria-label="Отримувати товари від Milano Pre-Loved"
+         hx-post="/channels/3/toggle" hx-target="#channel-3" hx-swap="outerHTML">
+</label>
+    </div>
+    <div class="channel-rule mt-3">
+      <div class="small text-secondary">Ваша ціна</div>
+      <div class="fw-bold">+8 % до ціни</div>
+      
+    </div>
+    <div class="d-flex flex-wrap gap-2 align-items-center mt-3 small text-secondary">
+      <span class="badge bg-secondary-lt">#milano</span>
+      <span>товарів: 9</span>
+      
+      
+      <span title="sold, продано"><i class="ti ti-filter"></i> фільтр</span>
+      
+    </div>
+  </div>
+  <div class="card-footer">
+    <a href="channels-3-edit-76034e68.html" class="btn w-100"><i class="ti ti-adjustments me-1"></i>Налаштувати</a>
+  </div>
+</div>
+  </div>
+  
+  
+  <div class="col-md-6 col-xl-4">
+    
+<div class="card channel-card h-100 " id="channel-1">
+  <div class="card-body">
+    <div class="d-flex align-items-start gap-3">
+      <div class="flex-fill min-w-0">
+        <h3 class="card-title mb-1 text-truncate">Paris Vintage Bags</h3>
+        <div class="text-secondary small">
+          
+        </div>
+      </div>
+      <label class="form-check form-switch form-switch-lg m-0 tap-44 toggle-tap" id="toggle-1"
+       title="Поставити на паузу">
+  <input class="form-check-input" type="checkbox" checked
+         aria-label="Отримувати товари від Paris Vintage Bags"
+         hx-post="/channels/1/toggle" hx-target="#channel-1" hx-swap="outerHTML">
+</label>
+    </div>
+    <div class="channel-rule mt-3">
+      <div class="small text-secondary">Ваша ціна</div>
+      <div class="fw-bold">+1 500 € до ціни</div>
+      
+    </div>
+    <div class="d-flex flex-wrap gap-2 align-items-center mt-3 small text-secondary">
+      <span class="badge bg-secondary-lt">#paris</span>
+      <span>товарів: 7</span>
+      
+      
+    </div>
+  </div>
+  <div class="card-footer">
+    <a href="channels-1-edit-21368a27.html" class="btn w-100"><i class="ti ti-adjustments me-1"></i>Налаштувати</a>
+  </div>
+</div>
+  </div>
+  
+  
+  <div class="col-md-6 col-xl-4">
+    
+<div class="card channel-card h-100 channel-off" id="channel-5">
+  <div class="card-body">
+    <div class="d-flex align-items-start gap-3">
+      <div class="flex-fill min-w-0">
+        <h3 class="card-title mb-1 text-truncate">Tokyo Resale Room</h3>
+        <div class="text-secondary small">
+          На паузі — товари не приходять
+        </div>
+      </div>
+      <label class="form-check form-switch form-switch-lg m-0 tap-44 toggle-tap" id="toggle-5"
+       title="Увімкнути">
+  <input class="form-check-input" type="checkbox" 
+         aria-label="Отримувати товари від Tokyo Resale Room"
+         hx-post="/channels/5/toggle" hx-target="#channel-5" hx-swap="outerHTML">
+</label>
+    </div>
+    <div class="channel-rule mt-3">
+      <div class="small text-secondary">Ваша ціна</div>
+      <div class="fw-bold">+1 000 € до ціни</div>
+      
+    </div>
+    <div class="d-flex flex-wrap gap-2 align-items-center mt-3 small text-secondary">
+      <span class="badge bg-secondary-lt">#tokyo</span>
+      <span>товарів: 0</span>
+      
+      
+    </div>
+  </div>
+  <div class="card-footer">
+    <a href="channels-5-edit-e0fbcb50.html" class="btn w-100"><i class="ti ti-adjustments me-1"></i>Налаштувати</a>
+  </div>
+</div>
+  </div>
+  
+</div>
+
+
+
+
+
+
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="toast" class="app-toast" role="status" aria-live="polite" hidden></div>
+
+<div id="dialog-slot"></div>
+
+<dialog class="hint-dialog" id="hint-dialog" aria-labelledby="hint-title">
+  <div class="hint-head"><h3 class="hint-title" id="hint-title"></h3>
+    <button type="button" class="hint-close" aria-label="Закрити" onclick="this.closest('dialog').close()"><i class="ti ti-x"></i></button></div>
+  <div class="hint-body" id="hint-body"></div>
+</dialog>
+<script>
+  (function () {
+    const toast = document.getElementById('toast');
+    let timer;
+    function show(text) {
+      toast.textContent = text;
+      toast.hidden = false;
+      clearTimeout(timer);
+      timer = setTimeout(() => { toast.hidden = true; }, 6000);
+    }
+    document.body.addEventListener('panel:toast', e => show(e.detail));   // сообщения из скриптов страниц (queue.js)
+    document.body.addEventListener('click', (e) => {
+      const b = e.target.closest('.hint-btn');
+      if (!b) return;
+      e.preventDefault(); e.stopPropagation();
+      const d = document.getElementById('hint-dialog');
+      d.querySelector('#hint-title').textContent = b.dataset.title;
+      d.querySelector('#hint-body').textContent = b.dataset.hint;   // textContent — \n сохраняется через CSS pre-line
+      d.showModal();
+      d.addEventListener('click', ev => { if (ev.target === d) d.close(); }, { once: true });
+    });
+    document.body.addEventListener('htmx:afterSwap', (e) => {
+      if (e.detail.target.id !== 'dialog-slot') return;
+      const d = e.detail.target.querySelector('dialog');
+      if (d && !d.open) d.showModal();
+    });
+    // «Детальніше» на компьютере раскрывается поверх карточек ниже, ряд не растёт (03.11.2026):
+    // карточке ставим отступ снизу «минус на сколько выросла». Телефон (один столбик) — как было.
+    const wide = matchMedia('(min-width: 576px)');   // от 2 карточек в ряд (row-cols-sm-2)
+    const grown = new ResizeObserver(() => lift());   // текст правят — карточка растёт
+    function lift() {
+      document.querySelectorAll('.row-cards > .col').forEach(col => {
+        const d = col.querySelector('.card-details');
+        const extra = d && d.open && wide.matches ? d.offsetHeight - d.querySelector('summary').offsetHeight : 0;
+        col.style.marginBottom = extra ? `-${extra}px` : '';
+        col.classList.toggle('is-lifted', extra > 0);
+        if (d && d.open) grown.observe(d);
+      });
+    }
+    document.addEventListener('toggle', e => { if (e.target.matches?.('.card-details')) lift(); }, true);
+    document.body.addEventListener('htmx:afterSettle', lift);   // карточку заменили ответом сервера
+    wide.addEventListener('change', lift);
+    lift();
+    document.body.addEventListener('htmx:sendError', () =>
+      show('Немає зв\'язку — не відправлено. Спробуйте ще раз.'));
+    document.body.addEventListener('htmx:responseError', (e) => {
+      const xhr = e.detail.xhr;
+      if (xhr.status === 401) return;  // вход истёк — панель сама переведёт на логин
+      let text = 'Не вдалося. Спробуйте ще раз.';
+      try { const d = JSON.parse(xhr.responseText).detail; if (typeof d === 'string') text = d; } catch (_) {}
+      show(text);
+    });
+  })();
+</script>
+</body>
+</html>
